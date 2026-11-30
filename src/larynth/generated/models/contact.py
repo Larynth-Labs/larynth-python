@@ -21,6 +21,7 @@ from ..types import UNSET, Unset
 if TYPE_CHECKING:
     from ..models.contact_attributes import ContactAttributes
     from ..models.contact_callable import ContactCallable
+    from ..models.contact_custom_fields import ContactCustomFields
     from ..models.contact_dnc import ContactDNC
     from ..models.contact_last_call import ContactLastCall
 
@@ -38,14 +39,18 @@ class Contact:
         id (UUID):
         updated_at (datetime.datetime):
         callable_ (ContactCallable | Unset):
+        company (str | Unset):
         consent_summary (ContactConsentSummary | Unset):
         country (str | Unset):
+        custom_fields (ContactCustomFields | Unset): attributes without email, company and notes
         dnc (ContactDNC | Unset):
+        email (str | Unset):
         first_name (str | Unset):
         import_id (UUID | Unset):
         last_contact (ContactLastCall | Unset):
         last_name (str | Unset):
         name (str | Unset): First and last name joined; empty when unknown
+        notes (str | Unset):
         region (str | Unset):
         region_resolved (str | Unset):
         relationship (ContactRelationship | Unset): existing means an established relationship (California preamble
@@ -63,14 +68,18 @@ class Contact:
     id: UUID
     updated_at: datetime.datetime
     callable_: ContactCallable | Unset = UNSET
+    company: str | Unset = UNSET
     consent_summary: ContactConsentSummary | Unset = UNSET
     country: str | Unset = UNSET
+    custom_fields: ContactCustomFields | Unset = UNSET
     dnc: ContactDNC | Unset = UNSET
+    email: str | Unset = UNSET
     first_name: str | Unset = UNSET
     import_id: UUID | Unset = UNSET
     last_contact: ContactLastCall | Unset = UNSET
     last_name: str | Unset = UNSET
     name: str | Unset = UNSET
+    notes: str | Unset = UNSET
     region: str | Unset = UNSET
     region_resolved: str | Unset = UNSET
     relationship: ContactRelationship | Unset = UNSET
@@ -94,15 +103,23 @@ class Contact:
         if not isinstance(self.callable_, Unset):
             callable_ = self.callable_.to_dict()
 
+        company = self.company
+
         consent_summary: str | Unset = UNSET
         if not isinstance(self.consent_summary, Unset):
             consent_summary = self.consent_summary
 
         country = self.country
 
+        custom_fields: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.custom_fields, Unset):
+            custom_fields = self.custom_fields.to_dict()
+
         dnc: dict[str, Any] | Unset = UNSET
         if not isinstance(self.dnc, Unset):
             dnc = self.dnc.to_dict()
+
+        email = self.email
 
         first_name = self.first_name
 
@@ -117,6 +134,8 @@ class Contact:
         last_name = self.last_name
 
         name = self.name
+
+        notes = self.notes
 
         region = self.region
 
@@ -151,12 +170,18 @@ class Contact:
         )
         if callable_ is not UNSET:
             field_dict["callable"] = callable_
+        if company is not UNSET:
+            field_dict["company"] = company
         if consent_summary is not UNSET:
             field_dict["consent_summary"] = consent_summary
         if country is not UNSET:
             field_dict["country"] = country
+        if custom_fields is not UNSET:
+            field_dict["custom_fields"] = custom_fields
         if dnc is not UNSET:
             field_dict["dnc"] = dnc
+        if email is not UNSET:
+            field_dict["email"] = email
         if first_name is not UNSET:
             field_dict["first_name"] = first_name
         if import_id is not UNSET:
@@ -167,6 +192,8 @@ class Contact:
             field_dict["last_name"] = last_name
         if name is not UNSET:
             field_dict["name"] = name
+        if notes is not UNSET:
+            field_dict["notes"] = notes
         if region is not UNSET:
             field_dict["region"] = region
         if region_resolved is not UNSET:
@@ -188,6 +215,7 @@ class Contact:
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.contact_attributes import ContactAttributes
         from ..models.contact_callable import ContactCallable
+        from ..models.contact_custom_fields import ContactCustomFields
         from ..models.contact_dnc import ContactDNC
         from ..models.contact_last_call import ContactLastCall
 
@@ -209,6 +237,8 @@ class Contact:
         else:
             callable_ = ContactCallable.from_dict(_callable_)
 
+        company = d.pop("company", UNSET)
+
         _consent_summary = d.pop("consent_summary", UNSET)
         consent_summary: ContactConsentSummary | Unset
         if isinstance(_consent_summary, Unset):
@@ -218,12 +248,21 @@ class Contact:
 
         country = d.pop("country", UNSET)
 
+        _custom_fields = d.pop("custom_fields", UNSET)
+        custom_fields: ContactCustomFields | Unset
+        if isinstance(_custom_fields, Unset):
+            custom_fields = UNSET
+        else:
+            custom_fields = ContactCustomFields.from_dict(_custom_fields)
+
         _dnc = d.pop("dnc", UNSET)
         dnc: ContactDNC | Unset
         if isinstance(_dnc, Unset):
             dnc = UNSET
         else:
             dnc = ContactDNC.from_dict(_dnc)
+
+        email = d.pop("email", UNSET)
 
         first_name = d.pop("first_name", UNSET)
 
@@ -244,6 +283,8 @@ class Contact:
         last_name = d.pop("last_name", UNSET)
 
         name = d.pop("name", UNSET)
+
+        notes = d.pop("notes", UNSET)
 
         region = d.pop("region", UNSET)
 
@@ -276,14 +317,18 @@ class Contact:
             id=id,
             updated_at=updated_at,
             callable_=callable_,
+            company=company,
             consent_summary=consent_summary,
             country=country,
+            custom_fields=custom_fields,
             dnc=dnc,
+            email=email,
             first_name=first_name,
             import_id=import_id,
             last_contact=last_contact,
             last_name=last_name,
             name=name,
+            notes=notes,
             region=region,
             region_resolved=region_resolved,
             relationship=relationship,
