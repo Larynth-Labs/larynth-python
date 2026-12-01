@@ -155,6 +155,7 @@ from .call_flow_events import CallFlowEvents
 from .call_flow_variables import CallFlowVariables
 from .call_handling import CallHandling
 from .call_handling_ambient_level import CallHandlingAmbientLevel
+from .call_handling_claim_guard import CallHandlingClaimGuard
 from .call_handling_dtmf_end_key import CallHandlingDtmfEndKey
 from .call_handling_max_reply import CallHandlingMaxReply
 from .call_handling_silence_end_s import CallHandlingSilenceEndS
@@ -167,6 +168,7 @@ from .call_not_billed_reason import CallNotBilledReason
 from .call_outcome import CallOutcome
 from .call_outcome_group import CallOutcomeGroup
 from .call_outcome_label import CallOutcomeLabel
+from .call_overflow import CallOverflow
 from .call_page import CallPage
 from .call_quality import CallQuality
 from .call_quality_check import CallQualityCheck
@@ -183,6 +185,7 @@ from .call_recording_info_state import CallRecordingInfoState
 from .call_recording_lane import CallRecordingLane
 from .call_recording_lane_lane import CallRecordingLaneLane
 from .call_recording_peaks import CallRecordingPeaks
+from .call_redacted_categories_item import CallRedactedCategoriesItem
 from .call_sentiment import CallSentiment
 from .call_source import CallSource
 from .call_status import CallStatus
@@ -196,6 +199,9 @@ from .call_transfer_mode import CallTransferMode
 from .call_turn import CallTurn
 from .call_turn_spec_tts import CallTurnSpecTts
 from .call_turn_speculation import CallTurnSpeculation
+from .call_unbacked_claim import CallUnbackedClaim
+from .call_unbacked_claim_claimed import CallUnbackedClaimClaimed
+from .call_unbacked_claim_reason import CallUnbackedClaimReason
 from .caller_block_ref import CallerBlockRef
 from .calling_rule import CallingRule
 from .calling_rule_sunday import CallingRuleSunday
@@ -280,6 +286,7 @@ from .contact_attributes import ContactAttributes
 from .contact_callable import ContactCallable
 from .contact_consent_summary import ContactConsentSummary
 from .contact_counts import ContactCounts
+from .contact_custom_fields import ContactCustomFields
 from .contact_dnc import ContactDNC
 from .contact_filter import ContactFilter
 from .contact_filter_purpose import ContactFilterPurpose
@@ -306,6 +313,8 @@ from .conversation_tool import ConversationTool
 from .conversation_tool_args import ConversationToolArgs
 from .conversation_tool_result import ConversationToolResult
 from .conversation_tool_status import ConversationToolStatus
+from .cost_per_answered_call import CostPerAnsweredCall
+from .cost_per_call_row import CostPerCallRow
 from .create_assistant_request import CreateAssistantRequest
 from .create_blocked_caller_request import CreateBlockedCallerRequest
 from .create_call_request import CreateCallRequest
@@ -337,7 +346,9 @@ from .create_knowledge_base_request import CreateKnowledgeBaseRequest
 from .create_knowledge_faq_source_request import CreateKnowledgeFaqSourceRequest
 from .create_knowledge_file_source_body import CreateKnowledgeFileSourceBody
 from .create_practice_run_input_body import CreatePracticeRunInputBody
+from .create_practice_run_input_body_mode import CreatePracticeRunInputBodyMode
 from .create_practice_run_input_body_target import CreatePracticeRunInputBodyTarget
+from .create_practice_run_input_body_trigger import CreatePracticeRunInputBodyTrigger
 from .create_revocation_request import CreateRevocationRequest
 from .create_revocation_request_channel import CreateRevocationRequestChannel
 from .create_web_call_request import CreateWebCallRequest
@@ -437,12 +448,31 @@ from .import_column_mapping_target import ImportColumnMappingTarget
 from .import_preview import ImportPreview
 from .import_problem import ImportProblem
 from .import_problem_kind import ImportProblemKind
+from .inbox_action import InboxAction
+from .inbox_action_key import InboxActionKey
+from .inbox_action_reason import InboxActionReason
+from .inbox_caller import InboxCaller
+from .inbox_caller_reason import InboxCallerReason
+from .inbox_contact import InboxContact
+from .inbox_done import InboxDone
+from .inbox_done_via import InboxDoneVia
+from .inbox_item import InboxItem
+from .inbox_item_group import InboxItemGroup
+from .inbox_item_kind import InboxItemKind
+from .inbox_item_state import InboxItemState
+from .inbox_item_tone import InboxItemTone
+from .inbox_params import InboxParams
+from .inbox_params_alert import InboxParamsAlert
+from .inbox_params_request_kind import InboxParamsRequestKind
+from .inbox_params_tool_kind import InboxParamsToolKind
 from .inbox_snippet import InboxSnippet
 from .inbox_snippet_speaker import InboxSnippetSpeaker
+from .inbox_user import InboxUser
 from .instructions_diff import InstructionsDiff
 from .integration_provider import IntegrationProvider
 from .integration_provider_auth import IntegrationProviderAuth
 from .integration_provider_kind import IntegrationProviderKind
+from .integration_provider_resource_kind import IntegrationProviderResourceKind
 from .integration_provider_status import IntegrationProviderStatus
 from .interruption_profile import InterruptionProfile
 from .issue import Issue
@@ -520,6 +550,7 @@ from .list_catalog_ambient_sound import ListCatalogAmbientSound
 from .list_catalog_language import ListCatalogLanguage
 from .list_catalog_models_kind import ListCatalogModelsKind
 from .list_catalog_models_sort import ListCatalogModelsSort
+from .list_catalog_voices_gender import ListCatalogVoicesGender
 from .list_compliance_decisions_result import ListComplianceDecisionsResult
 from .list_compliance_text_view import ListComplianceTextView
 from .list_compliance_texts_kind import ListComplianceTextsKind
@@ -529,12 +560,15 @@ from .list_contacts_view import ListContactsView
 from .list_dnc_source import ListDncSource
 from .list_guardrail_built_in import ListGuardrailBuiltIn
 from .list_holiday_calendar import ListHolidayCalendar
+from .list_inbox_items_newest_state import ListInboxItemsNewestState
 from .list_integration_provider import ListIntegrationProvider
 from .list_issues_sort import ListIssuesSort
 from .list_issues_status import ListIssuesStatus
 from .list_knowledge_gaps_state import ListKnowledgeGapsState
 from .list_ledger_account import ListLedgerAccount
 from .list_ledger_kind import ListLedgerKind
+from .list_live_model import ListLiveModel
+from .list_live_models_direction import ListLiveModelsDirection
 from .list_mcp_server import ListMcpServer
 from .list_numbers_can_call_out import ListNumbersCanCallOut
 from .list_numbers_kind import ListNumbersKind
@@ -559,6 +593,8 @@ from .live_call_supervisor import LiveCallSupervisor
 from .live_call_supervisor_mode import LiveCallSupervisorMode
 from .live_call_supervisor_phase import LiveCallSupervisorPhase
 from .live_calls import LiveCalls
+from .live_model import LiveModel
+from .live_model_currency import LiveModelCurrency
 from .mcp_auth import McpAuth
 from .mcp_auth_kind import McpAuthKind
 from .mcp_server import McpServer
@@ -570,6 +606,9 @@ from .mcp_tool_input_schema import McpToolInputSchema
 from .mcp_tool_previous import McpToolPrevious
 from .mcp_tool_previous_input_schema import McpToolPreviousInputSchema
 from .mcp_tool_state import McpToolState
+from .me import Me
+from .me_prompts import MePrompts
+from .me_session import MeSession
 from .monthly_spend_limit import MonthlySpendLimit
 from .monthly_statement import MonthlyStatement
 from .monthly_statement_list import MonthlyStatementList
@@ -579,6 +618,7 @@ from .number_branded_status import NumberBrandedStatus
 from .number_cnam import NumberCNAM
 from .number_cnam_status import NumberCNAMStatus
 from .number_kind import NumberKind
+from .number_live_agent import NumberLiveAgent
 from .number_ref import NumberRef
 from .number_route_type import NumberRouteType
 from .number_routing import NumberRouting
@@ -608,12 +648,12 @@ from .page_call_turn import PageCallTurn
 from .page_campaign_contact import PageCampaignContact
 from .page_campaign_event import PageCampaignEvent
 from .page_catalog_model import PageCatalogModel
-from .page_catalog_voice import PageCatalogVoice
 from .page_compliance_decision import PageComplianceDecision
 from .page_consent import PageConsent
 from .page_contact_import import PageContactImport
 from .page_dnc_check import PageDncCheck
 from .page_dnc_entry import PageDNCEntry
+from .page_inbox_item import PageInboxItem
 from .page_issue import PageIssue
 from .page_issue_event import PageIssueEvent
 from .page_issue_occurrence import PageIssueOccurrence
@@ -648,17 +688,26 @@ from .post_call_settings import PostCallSettings
 from .practice_check import PracticeCheck
 from .practice_check_result import PracticeCheckResult
 from .practice_check_type import PracticeCheckType
+from .practice_estimate import PracticeEstimate
 from .practice_result import PracticeResult
 from .practice_result_state import PracticeResultState
 from .practice_run import PracticeRun
 from .practice_run_detail import PracticeRunDetail
+from .practice_run_detail_error_code import PracticeRunDetailErrorCode
 from .practice_run_detail_state import PracticeRunDetailState
 from .practice_run_detail_target import PracticeRunDetailTarget
+from .practice_run_detail_trigger import PracticeRunDetailTrigger
+from .practice_run_error_code import PracticeRunErrorCode
 from .practice_run_state import PracticeRunState
 from .practice_run_target import PracticeRunTarget
+from .practice_run_trigger import PracticeRunTrigger
 from .practice_summary import PracticeSummary
 from .practice_test import PracticeTest
 from .practice_test_body import PracticeTestBody
+from .practice_test_body_traits_item import PracticeTestBodyTraitsItem
+from .practice_test_draft import PracticeTestDraft
+from .practice_test_draft_source import PracticeTestDraftSource
+from .practice_test_draft_traits_item import PracticeTestDraftTraitsItem
 from .practice_test_list import PracticeTestList
 from .practice_test_outcome import PracticeTestOutcome
 from .practice_test_outcome_outcome import PracticeTestOutcomeOutcome
@@ -668,6 +717,7 @@ from .practice_tool_call_args import PracticeToolCallArgs
 from .practice_totals import PracticeTotals
 from .practice_turn import PracticeTurn
 from .practice_turn_speaker import PracticeTurnSpeaker
+from .practice_usage import PracticeUsage
 from .preflight_check import PreflightCheck
 from .preflight_check_code import PreflightCheckCode
 from .preflight_check_params import PreflightCheckParams
@@ -686,6 +736,8 @@ from .problem_period import ProblemPeriod
 from .problem_request_kind import ProblemRequestKind
 from .problem_used_by_item import ProblemUsedByItem
 from .pronunciation import Pronunciation
+from .provider_fallback import ProviderFallback
+from .provider_fallback_kind import ProviderFallbackKind
 from .publish_assistant_version_request import PublishAssistantVersionRequest
 from .publish_result import PublishResult
 from .rate import Rate
@@ -773,34 +825,55 @@ from .update_knowledge_base_request import UpdateKnowledgeBaseRequest
 from .update_knowledge_document_request import UpdateKnowledgeDocumentRequest
 from .update_knowledge_faq_source_request import UpdateKnowledgeFaqSourceRequest
 from .update_practice_test_input_body import UpdatePracticeTestInputBody
+from .update_practice_test_input_body_traits_item import (
+    UpdatePracticeTestInputBodyTraitsItem,
+)
 from .update_webhook_request import UpdateWebhookRequest
 from .update_webhook_request_event_types_item import UpdateWebhookRequestEventTypesItem
 from .update_webhook_request_status import UpdateWebhookRequestStatus
 from .upload_greeting_audio_body import UploadGreetingAudioBody
+from .upsert_contact_by_phone_request import UpsertContactByPhoneRequest
+from .upsert_contact_by_phone_request_custom_fields import (
+    UpsertContactByPhoneRequestCustomFields,
+)
+from .upsert_contact_by_phone_result import UpsertContactByPhoneResult
 from .usage import Usage
 from .usage_group_by import UsageGroupBy
 from .usage_lines import UsageLines
 from .usage_row import UsageRow
 from .usage_row_unit import UsageRowUnit
+from .user import User
 from .validate_assistant_flow_request import ValidateAssistantFlowRequest
 from .vocabulary import Vocabulary
+from .voice_page import VoicePage
+from .voice_ref import VoiceRef
 from .web_call import WebCall
 from .web_call_rounding import WebCallRounding
 from .webhook_delivery import WebhookDelivery
 from .webhook_delivery_status import WebhookDeliveryStatus
 from .webhook_endpoint import WebhookEndpoint
+from .webhook_endpoint_source import WebhookEndpointSource
 from .webhook_endpoint_status import WebhookEndpointStatus
 from .webhook_endpoint_with_secret import WebhookEndpointWithSecret
+from .webhook_endpoint_with_secret_source import WebhookEndpointWithSecretSource
 from .webhook_endpoint_with_secret_status import WebhookEndpointWithSecretStatus
+from .webhook_envelope import WebhookEnvelope
+from .webhook_envelope_data import WebhookEnvelopeData
 from .webhook_event_catalogue import WebhookEventCatalogue
 from .webhook_event_type import WebhookEventType
 from .webhook_event_type_group import WebhookEventTypeGroup
 from .webhook_message import WebhookMessage
 from .webhook_message_status import WebhookMessageStatus
+from .webhook_metadata import WebhookMetadata
+from .webhook_metadata_source import WebhookMetadataSource
 from .webhook_replay import WebhookReplay
 from .webhook_retry_policy import WebhookRetryPolicy
 from .webhook_stats import WebhookStats
 from .webhook_test_result import WebhookTestResult
+from .workspace_summary import WorkspaceSummary
+from .workspace_summary_region import WorkspaceSummaryRegion
+from .workspace_summary_role import WorkspaceSummaryRole
+from .workspace_summary_status import WorkspaceSummaryStatus
 from .workspace_tool import WorkspaceTool
 from .workspace_tool_args_schema import WorkspaceToolArgsSchema
 from .workspace_tool_body_template import WorkspaceToolBodyTemplate
@@ -976,6 +1049,7 @@ __all__ = (
     "CallFlowVariables",
     "CallHandling",
     "CallHandlingAmbientLevel",
+    "CallHandlingClaimGuard",
     "CallHandlingDtmfEndKey",
     "CallHandlingMaxReply",
     "CallHandlingSilenceEndS",
@@ -988,6 +1062,7 @@ __all__ = (
     "CallOutcome",
     "CallOutcomeGroup",
     "CallOutcomeLabel",
+    "CallOverflow",
     "CallPage",
     "CallQuality",
     "CallQualityCheck",
@@ -1004,6 +1079,7 @@ __all__ = (
     "CallRecordingLane",
     "CallRecordingLaneLane",
     "CallRecordingPeaks",
+    "CallRedactedCategoriesItem",
     "CallSentiment",
     "CallSource",
     "CallStatus",
@@ -1017,6 +1093,9 @@ __all__ = (
     "CallTurn",
     "CallTurnSpecTts",
     "CallTurnSpeculation",
+    "CallUnbackedClaim",
+    "CallUnbackedClaimClaimed",
+    "CallUnbackedClaimReason",
     "CallerBlockRef",
     "CallingRule",
     "CallingRuleSunday",
@@ -1101,6 +1180,7 @@ __all__ = (
     "ContactCallable",
     "ContactConsentSummary",
     "ContactCounts",
+    "ContactCustomFields",
     "ContactDNC",
     "ContactFilter",
     "ContactFilterPurpose",
@@ -1127,6 +1207,8 @@ __all__ = (
     "ConversationToolArgs",
     "ConversationToolResult",
     "ConversationToolStatus",
+    "CostPerAnsweredCall",
+    "CostPerCallRow",
     "CreateAssistantRequest",
     "CreateBlockedCallerRequest",
     "CreateCallRequest",
@@ -1154,7 +1236,9 @@ __all__ = (
     "CreateKnowledgeFaqSourceRequest",
     "CreateKnowledgeFileSourceBody",
     "CreatePracticeRunInputBody",
+    "CreatePracticeRunInputBodyMode",
     "CreatePracticeRunInputBodyTarget",
+    "CreatePracticeRunInputBodyTrigger",
     "CreateRevocationRequest",
     "CreateRevocationRequestChannel",
     "CreateWebCallRequest",
@@ -1254,12 +1338,31 @@ __all__ = (
     "ImportPreview",
     "ImportProblem",
     "ImportProblemKind",
+    "InboxAction",
+    "InboxActionKey",
+    "InboxActionReason",
+    "InboxCaller",
+    "InboxCallerReason",
+    "InboxContact",
+    "InboxDone",
+    "InboxDoneVia",
+    "InboxItem",
+    "InboxItemGroup",
+    "InboxItemKind",
+    "InboxItemState",
+    "InboxItemTone",
+    "InboxParams",
+    "InboxParamsAlert",
+    "InboxParamsRequestKind",
+    "InboxParamsToolKind",
     "InboxSnippet",
     "InboxSnippetSpeaker",
+    "InboxUser",
     "InstructionsDiff",
     "IntegrationProvider",
     "IntegrationProviderAuth",
     "IntegrationProviderKind",
+    "IntegrationProviderResourceKind",
     "IntegrationProviderStatus",
     "InterruptionProfile",
     "Issue",
@@ -1337,6 +1440,7 @@ __all__ = (
     "ListCatalogLanguage",
     "ListCatalogModelsKind",
     "ListCatalogModelsSort",
+    "ListCatalogVoicesGender",
     "ListComplianceDecisionsResult",
     "ListComplianceTextView",
     "ListComplianceTextsKind",
@@ -1346,12 +1450,15 @@ __all__ = (
     "ListDncSource",
     "ListGuardrailBuiltIn",
     "ListHolidayCalendar",
+    "ListInboxItemsNewestState",
     "ListIntegrationProvider",
     "ListIssuesSort",
     "ListIssuesStatus",
     "ListKnowledgeGapsState",
     "ListLedgerAccount",
     "ListLedgerKind",
+    "ListLiveModel",
+    "ListLiveModelsDirection",
     "ListMcpServer",
     "ListNumbersCanCallOut",
     "ListNumbersKind",
@@ -1376,6 +1483,8 @@ __all__ = (
     "LiveCallSupervisorMode",
     "LiveCallSupervisorPhase",
     "LiveCalls",
+    "LiveModel",
+    "LiveModelCurrency",
     "McpAuth",
     "McpAuthKind",
     "McpServer",
@@ -1387,6 +1496,9 @@ __all__ = (
     "McpToolPrevious",
     "McpToolPreviousInputSchema",
     "McpToolState",
+    "Me",
+    "MePrompts",
+    "MeSession",
     "MonthlySpendLimit",
     "MonthlyStatement",
     "MonthlyStatementList",
@@ -1396,6 +1508,7 @@ __all__ = (
     "NumberCNAM",
     "NumberCNAMStatus",
     "NumberKind",
+    "NumberLiveAgent",
     "NumberRef",
     "NumberRouteType",
     "NumberRouting",
@@ -1425,12 +1538,12 @@ __all__ = (
     "PageCampaignContact",
     "PageCampaignEvent",
     "PageCatalogModel",
-    "PageCatalogVoice",
     "PageComplianceDecision",
     "PageConsent",
     "PageContactImport",
     "PageDNCEntry",
     "PageDncCheck",
+    "PageInboxItem",
     "PageIssue",
     "PageIssueEvent",
     "PageIssueOccurrence",
@@ -1465,17 +1578,26 @@ __all__ = (
     "PracticeCheck",
     "PracticeCheckResult",
     "PracticeCheckType",
+    "PracticeEstimate",
     "PracticeResult",
     "PracticeResultState",
     "PracticeRun",
     "PracticeRunDetail",
+    "PracticeRunDetailErrorCode",
     "PracticeRunDetailState",
     "PracticeRunDetailTarget",
+    "PracticeRunDetailTrigger",
+    "PracticeRunErrorCode",
     "PracticeRunState",
     "PracticeRunTarget",
+    "PracticeRunTrigger",
     "PracticeSummary",
     "PracticeTest",
     "PracticeTestBody",
+    "PracticeTestBodyTraitsItem",
+    "PracticeTestDraft",
+    "PracticeTestDraftSource",
+    "PracticeTestDraftTraitsItem",
     "PracticeTestList",
     "PracticeTestOutcome",
     "PracticeTestOutcomeOutcome",
@@ -1485,6 +1607,7 @@ __all__ = (
     "PracticeTotals",
     "PracticeTurn",
     "PracticeTurnSpeaker",
+    "PracticeUsage",
     "PreflightCheck",
     "PreflightCheckCode",
     "PreflightCheckParams",
@@ -1501,6 +1624,8 @@ __all__ = (
     "ProblemRequestKind",
     "ProblemUsedByItem",
     "Pronunciation",
+    "ProviderFallback",
+    "ProviderFallbackKind",
     "PublishAssistantVersionRequest",
     "PublishResult",
     "Rate",
@@ -1588,34 +1713,51 @@ __all__ = (
     "UpdateKnowledgeDocumentRequest",
     "UpdateKnowledgeFaqSourceRequest",
     "UpdatePracticeTestInputBody",
+    "UpdatePracticeTestInputBodyTraitsItem",
     "UpdateWebhookRequest",
     "UpdateWebhookRequestEventTypesItem",
     "UpdateWebhookRequestStatus",
     "UploadGreetingAudioBody",
+    "UpsertContactByPhoneRequest",
+    "UpsertContactByPhoneRequestCustomFields",
+    "UpsertContactByPhoneResult",
     "Usage",
     "UsageGroupBy",
     "UsageLines",
     "UsageRow",
     "UsageRowUnit",
+    "User",
     "ValidateAssistantFlowRequest",
     "Vocabulary",
+    "VoicePage",
+    "VoiceRef",
     "WebCall",
     "WebCallRounding",
     "WebhookDelivery",
     "WebhookDeliveryStatus",
     "WebhookEndpoint",
+    "WebhookEndpointSource",
     "WebhookEndpointStatus",
     "WebhookEndpointWithSecret",
+    "WebhookEndpointWithSecretSource",
     "WebhookEndpointWithSecretStatus",
+    "WebhookEnvelope",
+    "WebhookEnvelopeData",
     "WebhookEventCatalogue",
     "WebhookEventType",
     "WebhookEventTypeGroup",
     "WebhookMessage",
     "WebhookMessageStatus",
+    "WebhookMetadata",
+    "WebhookMetadataSource",
     "WebhookReplay",
     "WebhookRetryPolicy",
     "WebhookStats",
     "WebhookTestResult",
+    "WorkspaceSummary",
+    "WorkspaceSummaryRegion",
+    "WorkspaceSummaryRole",
+    "WorkspaceSummaryStatus",
     "WorkspaceTool",
     "WorkspaceToolArgsSchema",
     "WorkspaceToolBodyTemplate",

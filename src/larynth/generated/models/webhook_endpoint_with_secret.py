@@ -7,6 +7,10 @@ from uuid import UUID
 
 from attrs import define as _attrs_define
 
+from ..models.webhook_endpoint_with_secret_source import (
+    WebhookEndpointWithSecretSource,
+    check_webhook_endpoint_with_secret_source,
+)
 from ..models.webhook_endpoint_with_secret_status import (
     WebhookEndpointWithSecretStatus,
     check_webhook_endpoint_with_secret_status,
@@ -24,6 +28,7 @@ T = TypeVar("T", bound="WebhookEndpointWithSecret")
 class WebhookEndpointWithSecret:
     """
     Attributes:
+        assistant_ids (list[str]): When not empty, only events of these agents are delivered
         consecutive_failures (int):
         created_at (datetime.datetime):
         event_types (list[str]):
@@ -37,8 +42,11 @@ class WebhookEndpointWithSecret:
         disabled_reason (str | Unset):
         previous_secret_expires_at (datetime.datetime | Unset):
         secret_hint (str | Unset): Last 4 characters of the current signing secret
+        source (WebhookEndpointWithSecretSource | Unset): The integration that manages this endpoint; absent for
+            endpoints created by hand
     """
 
+    assistant_ids: list[str]
     consecutive_failures: int
     created_at: datetime.datetime
     event_types: list[str]
@@ -52,8 +60,11 @@ class WebhookEndpointWithSecret:
     disabled_reason: str | Unset = UNSET
     previous_secret_expires_at: datetime.datetime | Unset = UNSET
     secret_hint: str | Unset = UNSET
+    source: WebhookEndpointWithSecretSource | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
+        assistant_ids = self.assistant_ids
+
         consecutive_failures = self.consecutive_failures
 
         created_at = self.created_at.isoformat()
@@ -82,10 +93,15 @@ class WebhookEndpointWithSecret:
 
         secret_hint = self.secret_hint
 
+        source: str | Unset = UNSET
+        if not isinstance(self.source, Unset):
+            source = self.source
+
         field_dict: dict[str, Any] = {}
 
         field_dict.update(
             {
+                "assistant_ids": assistant_ids,
                 "consecutive_failures": consecutive_failures,
                 "created_at": created_at,
                 "event_types": event_types,
@@ -105,6 +121,8 @@ class WebhookEndpointWithSecret:
             field_dict["previous_secret_expires_at"] = previous_secret_expires_at
         if secret_hint is not UNSET:
             field_dict["secret_hint"] = secret_hint
+        if source is not UNSET:
+            field_dict["source"] = source
 
         return field_dict
 
@@ -113,6 +131,8 @@ class WebhookEndpointWithSecret:
         from ..models.webhook_stats import WebhookStats
 
         d = dict(src_dict)
+        assistant_ids = cast(list[str], d.pop("assistant_ids"))
+
         consecutive_failures = d.pop("consecutive_failures")
 
         created_at = datetime.datetime.fromisoformat(d.pop("created_at"))
@@ -146,7 +166,15 @@ class WebhookEndpointWithSecret:
 
         secret_hint = d.pop("secret_hint", UNSET)
 
+        _source = d.pop("source", UNSET)
+        source: WebhookEndpointWithSecretSource | Unset
+        if isinstance(_source, Unset):
+            source = UNSET
+        else:
+            source = check_webhook_endpoint_with_secret_source(_source)
+
         webhook_endpoint_with_secret = cls(
+            assistant_ids=assistant_ids,
             consecutive_failures=consecutive_failures,
             created_at=created_at,
             event_types=event_types,
@@ -160,6 +188,7 @@ class WebhookEndpointWithSecret:
             disabled_reason=disabled_reason,
             previous_secret_expires_at=previous_secret_expires_at,
             secret_hint=secret_hint,
+            source=source,
         )
 
         return webhook_endpoint_with_secret

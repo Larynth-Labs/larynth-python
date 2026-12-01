@@ -21,6 +21,7 @@ def _get_kwargs(
     limit: int | Unset = 50,
     after: str | Unset = UNSET,
     e164: str | Unset = UNSET,
+    phone: str | Unset = UNSET,
     q: str | Unset = UNSET,
     view: ListContactsView | Unset = "all",
     purpose: ListContactsPurpose | Unset = "informational",
@@ -37,6 +38,8 @@ def _get_kwargs(
     params["after"] = after
 
     params["e164"] = e164
+
+    params["phone"] = phone
 
     params["q"] = q
 
@@ -143,6 +146,7 @@ def sync_detailed(
     limit: int | Unset = 50,
     after: str | Unset = UNSET,
     e164: str | Unset = UNSET,
+    phone: str | Unset = UNSET,
     q: str | Unset = UNSET,
     view: ListContactsView | Unset = "all",
     purpose: ListContactsPurpose | Unset = "informational",
@@ -157,6 +161,7 @@ def sync_detailed(
         limit (int | Unset): Page size Default: 50.
         after (str | Unset): Opaque cursor from next_cursor of the previous page
         e164 (str | Unset):
+        phone (str | Unset): Same as e164; send the plus sign as %2B
         q (str | Unset): Name, at least 3 digits of the number, or a tag
         view (ListContactsView | Unset):  Default: 'all'.
         purpose (ListContactsPurpose | Unset): Which callability view=callable uses Default:
@@ -178,6 +183,7 @@ def sync_detailed(
         limit=limit,
         after=after,
         e164=e164,
+        phone=phone,
         q=q,
         view=view,
         purpose=purpose,
@@ -200,6 +206,7 @@ def sync(
     limit: int | Unset = 50,
     after: str | Unset = UNSET,
     e164: str | Unset = UNSET,
+    phone: str | Unset = UNSET,
     q: str | Unset = UNSET,
     view: ListContactsView | Unset = "all",
     purpose: ListContactsPurpose | Unset = "informational",
@@ -214,6 +221,7 @@ def sync(
         limit (int | Unset): Page size Default: 50.
         after (str | Unset): Opaque cursor from next_cursor of the previous page
         e164 (str | Unset):
+        phone (str | Unset): Same as e164; send the plus sign as %2B
         q (str | Unset): Name, at least 3 digits of the number, or a tag
         view (ListContactsView | Unset):  Default: 'all'.
         purpose (ListContactsPurpose | Unset): Which callability view=callable uses Default:
@@ -236,6 +244,7 @@ def sync(
         limit=limit,
         after=after,
         e164=e164,
+        phone=phone,
         q=q,
         view=view,
         purpose=purpose,
@@ -252,6 +261,7 @@ async def asyncio_detailed(
     limit: int | Unset = 50,
     after: str | Unset = UNSET,
     e164: str | Unset = UNSET,
+    phone: str | Unset = UNSET,
     q: str | Unset = UNSET,
     view: ListContactsView | Unset = "all",
     purpose: ListContactsPurpose | Unset = "informational",
@@ -266,6 +276,7 @@ async def asyncio_detailed(
         limit (int | Unset): Page size Default: 50.
         after (str | Unset): Opaque cursor from next_cursor of the previous page
         e164 (str | Unset):
+        phone (str | Unset): Same as e164; send the plus sign as %2B
         q (str | Unset): Name, at least 3 digits of the number, or a tag
         view (ListContactsView | Unset):  Default: 'all'.
         purpose (ListContactsPurpose | Unset): Which callability view=callable uses Default:
@@ -287,6 +298,7 @@ async def asyncio_detailed(
         limit=limit,
         after=after,
         e164=e164,
+        phone=phone,
         q=q,
         view=view,
         purpose=purpose,
@@ -307,6 +319,7 @@ async def asyncio(
     limit: int | Unset = 50,
     after: str | Unset = UNSET,
     e164: str | Unset = UNSET,
+    phone: str | Unset = UNSET,
     q: str | Unset = UNSET,
     view: ListContactsView | Unset = "all",
     purpose: ListContactsPurpose | Unset = "informational",
@@ -321,6 +334,7 @@ async def asyncio(
         limit (int | Unset): Page size Default: 50.
         after (str | Unset): Opaque cursor from next_cursor of the previous page
         e164 (str | Unset):
+        phone (str | Unset): Same as e164; send the plus sign as %2B
         q (str | Unset): Name, at least 3 digits of the number, or a tag
         view (ListContactsView | Unset):  Default: 'all'.
         purpose (ListContactsPurpose | Unset): Which callability view=callable uses Default:
@@ -344,6 +358,7 @@ async def asyncio(
             limit=limit,
             after=after,
             e164=e164,
+            phone=phone,
             q=q,
             view=view,
             purpose=purpose,
