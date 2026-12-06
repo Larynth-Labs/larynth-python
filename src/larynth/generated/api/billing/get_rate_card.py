@@ -79,8 +79,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Problem | RateCard]:
-    """Customer rate card: per-minute and monthly prices, free rules, trial terms, premium pass-through and
-    this workspace's launch price
+    """Customer rate card: per-minute and monthly prices, free rules, trial terms and premium pass-through
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -103,8 +102,7 @@ def sync(
     *,
     client: AuthenticatedClient,
 ) -> Problem | RateCard | None:
-    """Customer rate card: per-minute and monthly prices, free rules, trial terms, premium pass-through and
-    this workspace's launch price
+    """Customer rate card: per-minute and monthly prices, free rules, trial terms and premium pass-through
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -123,8 +121,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Problem | RateCard]:
-    """Customer rate card: per-minute and monthly prices, free rules, trial terms, premium pass-through and
-    this workspace's launch price
+    """Customer rate card: per-minute and monthly prices, free rules, trial terms and premium pass-through
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -145,8 +142,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
 ) -> Problem | RateCard | None:
-    """Customer rate card: per-minute and monthly prices, free rules, trial terms, premium pass-through and
-    this workspace's launch price
+    """Customer rate card: per-minute and monthly prices, free rules, trial terms and premium pass-through
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

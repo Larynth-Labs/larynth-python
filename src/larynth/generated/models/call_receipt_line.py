@@ -25,8 +25,8 @@ class CallReceiptLine:
         unit_price_micro (int):
         bundle_funded_micro (int | Unset): Part of amount_micro paid from bundle credit
         display_name (str | Unset): Catalog name of the premium voice or model; only on premium lines
-        launch_price (bool | Unset): The workspace's launch price applied to this line
-        list_price_micro (int | Unset): Per-minute list price the launch price replaced; only with launch_price
+        launch_price (bool | Unset): Deprecated; set only on lines billed under the retired launch price
+        list_price_micro (int | Unset): Deprecated; per-minute list price on lines billed under the retired launch price
     """
 
     amount_micro: int
