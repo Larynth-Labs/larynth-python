@@ -111,6 +111,7 @@ from .blocked_caller import BlockedCaller
 from .booking import Booking
 from .booking_assistant import BookingAssistant
 from .booking_caller import BookingCaller
+from .booking_counts import BookingCounts
 from .booking_defaults import BookingDefaults
 from .booking_defaults_approval import BookingDefaultsApproval
 from .booking_defaults_invite_caller import BookingDefaultsInviteCaller
@@ -1005,6 +1006,7 @@ __all__ = (
     "Booking",
     "BookingAssistant",
     "BookingCaller",
+    "BookingCounts",
     "BookingDefaults",
     "BookingDefaultsApproval",
     "BookingDefaultsInviteCaller",
