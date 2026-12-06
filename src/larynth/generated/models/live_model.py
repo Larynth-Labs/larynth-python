@@ -8,6 +8,10 @@ from uuid import UUID
 from attrs import define as _attrs_define
 
 from ..models.live_model_currency import LiveModelCurrency, check_live_model_currency
+from ..models.live_model_latency_basis import (
+    LiveModelLatencyBasis,
+    check_live_model_latency_basis,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="LiveModel")
@@ -34,9 +38,10 @@ class LiveModel:
         default_audio_format (str | Unset):
         default_voice (str | Unset): Voice key used when s2s_params.voice is unset; GET /v1/catalog/voices?model_id=
             lists the others
+        latency_basis (LiveModelLatencyBasis | Unset): lab: our nightly probe of the model from a US host; listed: the
+            vendor's published figure, used only until a lab measurement exists. Unset when unknown
         retires_on (datetime.date | Unset):
-        typical_latency_ms (int | Unset): Typical time to first audio, from the model's catalog hints; unset when
-            unknown
+        typical_latency_ms (int | Unset): Typical time to the first spoken audio; unset when unknown
     """
 
     audio_formats: list[str]
@@ -54,6 +59,7 @@ class LiveModel:
     total_micro_per_min: int
     default_audio_format: str | Unset = UNSET
     default_voice: str | Unset = UNSET
+    latency_basis: LiveModelLatencyBasis | Unset = UNSET
     retires_on: datetime.date | Unset = UNSET
     typical_latency_ms: int | Unset = UNSET
 
@@ -88,6 +94,10 @@ class LiveModel:
 
         default_voice = self.default_voice
 
+        latency_basis: str | Unset = UNSET
+        if not isinstance(self.latency_basis, Unset):
+            latency_basis = self.latency_basis
+
         retires_on: str | Unset = UNSET
         if not isinstance(self.retires_on, Unset):
             retires_on = self.retires_on.isoformat()
@@ -117,6 +127,8 @@ class LiveModel:
             field_dict["default_audio_format"] = default_audio_format
         if default_voice is not UNSET:
             field_dict["default_voice"] = default_voice
+        if latency_basis is not UNSET:
+            field_dict["latency_basis"] = latency_basis
         if retires_on is not UNSET:
             field_dict["retires_on"] = retires_on
         if typical_latency_ms is not UNSET:
@@ -157,6 +169,13 @@ class LiveModel:
 
         default_voice = d.pop("default_voice", UNSET)
 
+        _latency_basis = d.pop("latency_basis", UNSET)
+        latency_basis: LiveModelLatencyBasis | Unset
+        if isinstance(_latency_basis, Unset):
+            latency_basis = UNSET
+        else:
+            latency_basis = check_live_model_latency_basis(_latency_basis)
+
         _retires_on = d.pop("retires_on", UNSET)
         retires_on: datetime.date | Unset
         if isinstance(_retires_on, Unset):
@@ -182,6 +201,7 @@ class LiveModel:
             total_micro_per_min=total_micro_per_min,
             default_audio_format=default_audio_format,
             default_voice=default_voice,
+            latency_basis=latency_basis,
             retires_on=retires_on,
             typical_latency_ms=typical_latency_ms,
         )

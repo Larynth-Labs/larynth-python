@@ -111,6 +111,7 @@ from .blocked_caller import BlockedCaller
 from .booking import Booking
 from .booking_assistant import BookingAssistant
 from .booking_caller import BookingCaller
+from .booking_counts import BookingCounts
 from .booking_defaults import BookingDefaults
 from .booking_defaults_approval import BookingDefaultsApproval
 from .booking_defaults_invite_caller import BookingDefaultsInviteCaller
@@ -595,6 +596,7 @@ from .live_call_supervisor_phase import LiveCallSupervisorPhase
 from .live_calls import LiveCalls
 from .live_model import LiveModel
 from .live_model_currency import LiveModelCurrency
+from .live_model_latency_basis import LiveModelLatencyBasis
 from .mcp_auth import McpAuth
 from .mcp_auth_kind import McpAuthKind
 from .mcp_server import McpServer
@@ -1005,6 +1007,7 @@ __all__ = (
     "Booking",
     "BookingAssistant",
     "BookingCaller",
+    "BookingCounts",
     "BookingDefaults",
     "BookingDefaultsApproval",
     "BookingDefaultsInviteCaller",
@@ -1485,6 +1488,7 @@ __all__ = (
     "LiveCalls",
     "LiveModel",
     "LiveModelCurrency",
+    "LiveModelLatencyBasis",
     "McpAuth",
     "McpAuthKind",
     "McpServer",
