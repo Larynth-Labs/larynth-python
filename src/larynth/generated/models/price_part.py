@@ -16,7 +16,7 @@ T = TypeVar("T", bound="PricePart")
 class PricePart:
     """
     Attributes:
-        kind (PricePartKind): base is the call-minute rate after any launch price; the others are premiums
+        kind (PricePartKind): base is the call-minute rate; the others are premiums
         micro_per_min (int):
         model_id (UUID | Unset):
         voice_id (UUID | Unset):

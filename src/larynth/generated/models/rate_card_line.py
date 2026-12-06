@@ -23,7 +23,7 @@ class RateCardLine:
         label_key (str):
         rounding (RateCardLineRounding):
         unit (RateCardLineUnit):
-        list_price_micro (int | Unset): Price before the launch price
+        list_price_micro (int | Unset): Deprecated; always absent
         model_label (str | Unset): Premium lines only, from the catalog row
         note_key (str | Unset):
         price_micro (int | Unset):

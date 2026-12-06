@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "larynth"
-version = "0.1.0"
+version = "0.2.0"
 description = "Official Python SDK for the Larynth voice AI API and webhook signature verification"
 readme = "README.md"
 keywords = ["larynth", "voice", "ai", "telephony", "sdk", "webhooks"]

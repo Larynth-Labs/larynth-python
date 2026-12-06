@@ -19,7 +19,7 @@ class LiveModel:
     Attributes:
         audio_formats (list[str]): Values s2s_params.audio_format accepts; g711_ulaw means the provider takes phone
             audio as is
-        base_micro_per_min (int): The call-minute rate for live mode, after any launch price
+        base_micro_per_min (int): The call-minute rate for live mode
         currency (LiveModelCurrency):
         display_name (str):
         flows_live (bool): Flow agents can run on this model
