@@ -61,7 +61,8 @@ class CatalogModel:
         latency_source (CatalogModelLatencySource | Unset): live: our own calls of the last 7 days, written nightly once
             50 turns exist. Turns are attributed per call to the single model of each kind the call used; calls that
             switched models mid-call (fallback) are excluded. lab: our direct probe from a US host, used until live data
-            exists. Unset when no measurement exists
+            exists. listed: the vendor's published figure, used only until a lab or live measurement exists. Unset when no
+            figure exists
         quality_basis (CatalogModelQualityBasis | Unset): wer: 100 minus word error rate x10 on our benchmark corpus;
             eval: live-call eval pass rate; humanness: listening benchmark
         quality_score (int | Unset): 0 to 100, from our own measurement named by quality_basis; unset until measured
