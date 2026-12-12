@@ -43,7 +43,8 @@ class CatalogVoice:
         latency_basis (CatalogVoiceLatencyBasis | Unset): Inherited from the TTS model. live: our own calls of the last
             7 days, written nightly once 50 turns exist. Turns are attributed per call to the single model of each kind the
             call used; calls that switched models mid-call (fallback) are excluded. lab: our direct probe from a US host,
-            used until live data exists. Unset when no measurement exists
+            used until live data exists. listed: the vendor's published figure, used only until a lab or live measurement
+            exists. Unset when no figure exists
         model_id (UUID | Unset):
         preview_url (str | Unset):
         quality_basis (CatalogVoiceQualityBasis | Unset): Inherited from the TTS model. wer: 100 minus word error rate
