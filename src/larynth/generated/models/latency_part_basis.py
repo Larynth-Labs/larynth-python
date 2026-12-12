@@ -1,9 +1,10 @@
 from typing import Literal
 
-LatencyPartBasis = Literal["lab", "live"]
+LatencyPartBasis = Literal["lab", "listed", "live"]
 
 LATENCY_PART_BASIS_VALUES: set[LatencyPartBasis] = {
     "lab",
+    "listed",
     "live",
 }
 

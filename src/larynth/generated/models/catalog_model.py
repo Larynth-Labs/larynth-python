@@ -27,6 +27,7 @@ from ..types import UNSET, Unset
 if TYPE_CHECKING:
     from ..models.catalog_model_defaults import CatalogModelDefaults
     from ..models.catalog_model_params_schema import CatalogModelParamsSchema
+    from ..models.speech_cues import SpeechCues
 
 
 T = TypeVar("T", bound="CatalogModel")
@@ -61,11 +62,13 @@ class CatalogModel:
         latency_source (CatalogModelLatencySource | Unset): live: our own calls of the last 7 days, written nightly once
             50 turns exist. Turns are attributed per call to the single model of each kind the call used; calls that
             switched models mid-call (fallback) are excluded. lab: our direct probe from a US host, used until live data
-            exists. Unset when no measurement exists
+            exists. listed: the vendor's published figure, used only until a lab or live measurement exists. Unset when no
+            figure exists
         quality_basis (CatalogModelQualityBasis | Unset): wer: 100 minus word error rate x10 on our benchmark corpus;
             eval: live-call eval pass rate; humanness: listening benchmark
         quality_score (int | Unset): 0 to 100, from our own measurement named by quality_basis; unset until measured
         retires_on (datetime.date | Unset): Date the vendor retires the model, YYYY-MM-DD; unset when no date is known
+        speech_cues (SpeechCues | Unset):
         tier (CatalogModelTier | Unset): Quality tier the editor shows by default; unset for models listed only under
             Advanced
         typical_latency_ms (int | Unset): Typical latency: STT is speech end to final transcript, LLM is time to first
@@ -98,6 +101,7 @@ class CatalogModel:
     quality_basis: CatalogModelQualityBasis | Unset = UNSET
     quality_score: int | Unset = UNSET
     retires_on: datetime.date | Unset = UNSET
+    speech_cues: SpeechCues | Unset = UNSET
     tier: CatalogModelTier | Unset = UNSET
     typical_latency_ms: int | Unset = UNSET
     typical_reply_ms: int | Unset = UNSET
@@ -163,6 +167,10 @@ class CatalogModel:
         if not isinstance(self.retires_on, Unset):
             retires_on = self.retires_on.isoformat()
 
+        speech_cues: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.speech_cues, Unset):
+            speech_cues = self.speech_cues.to_dict()
+
         tier: str | Unset = UNSET
         if not isinstance(self.tier, Unset):
             tier = self.tier
@@ -210,6 +218,8 @@ class CatalogModel:
             field_dict["quality_score"] = quality_score
         if retires_on is not UNSET:
             field_dict["retires_on"] = retires_on
+        if speech_cues is not UNSET:
+            field_dict["speech_cues"] = speech_cues
         if tier is not UNSET:
             field_dict["tier"] = tier
         if typical_latency_ms is not UNSET:
@@ -223,6 +233,7 @@ class CatalogModel:
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.catalog_model_defaults import CatalogModelDefaults
         from ..models.catalog_model_params_schema import CatalogModelParamsSchema
+        from ..models.speech_cues import SpeechCues
 
         d = dict(src_dict)
         defaults = CatalogModelDefaults.from_dict(d.pop("defaults"))
@@ -300,6 +311,13 @@ class CatalogModel:
         else:
             retires_on = datetime.date.fromisoformat(_retires_on)
 
+        _speech_cues = d.pop("speech_cues", UNSET)
+        speech_cues: SpeechCues | Unset
+        if isinstance(_speech_cues, Unset):
+            speech_cues = UNSET
+        else:
+            speech_cues = SpeechCues.from_dict(_speech_cues)
+
         _tier = d.pop("tier", UNSET)
         tier: CatalogModelTier | Unset
         if isinstance(_tier, Unset):
@@ -337,6 +355,7 @@ class CatalogModel:
             quality_basis=quality_basis,
             quality_score=quality_score,
             retires_on=retires_on,
+            speech_cues=speech_cues,
             tier=tier,
             typical_latency_ms=typical_latency_ms,
             typical_reply_ms=typical_reply_ms,
