@@ -111,6 +111,7 @@ from .blocked_caller import BlockedCaller
 from .booking import Booking
 from .booking_assistant import BookingAssistant
 from .booking_caller import BookingCaller
+from .booking_counts import BookingCounts
 from .booking_defaults import BookingDefaults
 from .booking_defaults_approval import BookingDefaultsApproval
 from .booking_defaults_invite_caller import BookingDefaultsInviteCaller
@@ -203,6 +204,7 @@ from .call_unbacked_claim import CallUnbackedClaim
 from .call_unbacked_claim_claimed import CallUnbackedClaimClaimed
 from .call_unbacked_claim_reason import CallUnbackedClaimReason
 from .caller_block_ref import CallerBlockRef
+from .caller_lookup import CallerLookup
 from .calling_rule import CallingRule
 from .calling_rule_sunday import CallingRuleSunday
 from .calls_not_billed import CallsNotBilled
@@ -595,6 +597,7 @@ from .live_call_supervisor_phase import LiveCallSupervisorPhase
 from .live_calls import LiveCalls
 from .live_model import LiveModel
 from .live_model_currency import LiveModelCurrency
+from .live_model_latency_basis import LiveModelLatencyBasis
 from .mcp_auth import McpAuth
 from .mcp_auth_kind import McpAuthKind
 from .mcp_server import McpServer
@@ -612,6 +615,8 @@ from .me_session import MeSession
 from .monthly_spend_limit import MonthlySpendLimit
 from .monthly_statement import MonthlyStatement
 from .monthly_statement_list import MonthlyStatementList
+from .natural_speech import NaturalSpeech
+from .natural_speech_level import NaturalSpeechLevel
 from .number import Number
 from .number_branded import NumberBranded
 from .number_branded_status import NumberBrandedStatus
@@ -740,6 +745,7 @@ from .provider_fallback import ProviderFallback
 from .provider_fallback_kind import ProviderFallbackKind
 from .publish_assistant_version_request import PublishAssistantVersionRequest
 from .publish_result import PublishResult
+from .put_caller_lookup_request import PutCallerLookupRequest
 from .rate import Rate
 from .rate_card import RateCard
 from .rate_card_group import RateCardGroup
@@ -777,6 +783,8 @@ from .simulations_summary import SimulationsSummary
 from .skipped_count import SkippedCount
 from .skipped_count_reason_code import SkippedCountReasonCode
 from .spam_allow import SpamAllow
+from .speech_cues import SpeechCues
+from .speech_cues_syntax import SpeechCuesSyntax
 from .spend_limits import SpendLimits
 from .start_campaign_request import StartCampaignRequest
 from .state_audience import StateAudience
@@ -1005,6 +1013,7 @@ __all__ = (
     "Booking",
     "BookingAssistant",
     "BookingCaller",
+    "BookingCounts",
     "BookingDefaults",
     "BookingDefaultsApproval",
     "BookingDefaultsInviteCaller",
@@ -1097,6 +1106,7 @@ __all__ = (
     "CallUnbackedClaimClaimed",
     "CallUnbackedClaimReason",
     "CallerBlockRef",
+    "CallerLookup",
     "CallingRule",
     "CallingRuleSunday",
     "CallsNotBilled",
@@ -1485,6 +1495,7 @@ __all__ = (
     "LiveCalls",
     "LiveModel",
     "LiveModelCurrency",
+    "LiveModelLatencyBasis",
     "McpAuth",
     "McpAuthKind",
     "McpServer",
@@ -1502,6 +1513,8 @@ __all__ = (
     "MonthlySpendLimit",
     "MonthlyStatement",
     "MonthlyStatementList",
+    "NaturalSpeech",
+    "NaturalSpeechLevel",
     "Number",
     "NumberBranded",
     "NumberBrandedStatus",
@@ -1628,6 +1641,7 @@ __all__ = (
     "ProviderFallbackKind",
     "PublishAssistantVersionRequest",
     "PublishResult",
+    "PutCallerLookupRequest",
     "Rate",
     "RateCard",
     "RateCardGroup",
@@ -1665,6 +1679,8 @@ __all__ = (
     "SkippedCount",
     "SkippedCountReasonCode",
     "SpamAllow",
+    "SpeechCues",
+    "SpeechCuesSyntax",
     "SpendLimits",
     "StartCampaignRequest",
     "StateAudience",

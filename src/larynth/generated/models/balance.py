@@ -25,8 +25,8 @@ class Balance:
         low_balance_threshold_micro (int):
         low_balance_warning_micro (int | None): Lowest low-balance warning level (10 or 2 USD) emailed since the last
             credited top-up; null when none
-        promo_credit_micro (int): Free credit (signup and promotions), spent before available funds on browser test and
-            inbound calls
+        promo_credit_micro (int): Free credit (signup and promotions), spent before available funds on browser test
+            calls only
         total_credit_micro (int): available + promo + bundle credit
         updated_at (datetime.datetime):
         first_paid_at (datetime.datetime | Unset): First settled, risk-checked top-up or bundle payment
