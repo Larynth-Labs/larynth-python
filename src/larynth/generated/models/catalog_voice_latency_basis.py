@@ -1,9 +1,10 @@
 from typing import Literal
 
-CatalogVoiceLatencyBasis = Literal["lab", "live"]
+CatalogVoiceLatencyBasis = Literal["lab", "listed", "live"]
 
 CATALOG_VOICE_LATENCY_BASIS_VALUES: set[CatalogVoiceLatencyBasis] = {
     "lab",
+    "listed",
     "live",
 }
 

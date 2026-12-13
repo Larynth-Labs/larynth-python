@@ -19,6 +19,7 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.audience import Audience
+    from ..models.calling_rules_patch import CallingRulesPatch
     from ..models.campaign_voicemail import CampaignVoicemail
     from ..models.campaign_window import CampaignWindow
     from ..models.retry_policy import RetryPolicy
@@ -38,12 +39,14 @@ class CreateCampaignRequest:
             create is agent
         amd_profile_id (UUID | Unset):
         audience (Audience | Unset):
+        calling_rules (CallingRulesPatch | Unset):
         cps (float | Unset):
         end_at (datetime.datetime | Unset):
         informational_category (str | Unset): Informational campaigns only: the category an opt-out on this campaign
             revokes (FCC 26-67). Empty means an opt-out revokes every call
         max_attempts (int | Unset):
-        max_calls_per_day (int | Unset): Per person per rolling 24 h; marketing is always 1
+        max_calls_per_day (int | Unset): Deprecated and not applied at dial time; use
+            calling_rules.frequency_cap.per_24h
         max_concurrent (int | Unset):
         number_ids (list[str] | Unset): Caller-ID pool; every number must have usage.can_call_out
         retry_policy (RetryPolicy | Unset):
@@ -60,6 +63,7 @@ class CreateCampaignRequest:
     amd_mode: CreateCampaignRequestAmdMode | Unset = UNSET
     amd_profile_id: UUID | Unset = UNSET
     audience: Audience | Unset = UNSET
+    calling_rules: CallingRulesPatch | Unset = UNSET
     cps: float | Unset = UNSET
     end_at: datetime.datetime | Unset = UNSET
     informational_category: str | Unset = UNSET
@@ -92,6 +96,10 @@ class CreateCampaignRequest:
         audience: dict[str, Any] | Unset = UNSET
         if not isinstance(self.audience, Unset):
             audience = self.audience.to_dict()
+
+        calling_rules: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.calling_rules, Unset):
+            calling_rules = self.calling_rules.to_dict()
 
         cps = self.cps
 
@@ -149,6 +157,8 @@ class CreateCampaignRequest:
             field_dict["amd_profile_id"] = amd_profile_id
         if audience is not UNSET:
             field_dict["audience"] = audience
+        if calling_rules is not UNSET:
+            field_dict["calling_rules"] = calling_rules
         if cps is not UNSET:
             field_dict["cps"] = cps
         if end_at is not UNSET:
@@ -181,6 +191,7 @@ class CreateCampaignRequest:
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.audience import Audience
+        from ..models.calling_rules_patch import CallingRulesPatch
         from ..models.campaign_voicemail import CampaignVoicemail
         from ..models.campaign_window import CampaignWindow
         from ..models.retry_policy import RetryPolicy
@@ -212,6 +223,13 @@ class CreateCampaignRequest:
             audience = UNSET
         else:
             audience = Audience.from_dict(_audience)
+
+        _calling_rules = d.pop("calling_rules", UNSET)
+        calling_rules: CallingRulesPatch | Unset
+        if isinstance(_calling_rules, Unset):
+            calling_rules = UNSET
+        else:
+            calling_rules = CallingRulesPatch.from_dict(_calling_rules)
 
         cps = d.pop("cps", UNSET)
 
@@ -273,6 +291,7 @@ class CreateCampaignRequest:
             amd_mode=amd_mode,
             amd_profile_id=amd_profile_id,
             audience=audience,
+            calling_rules=calling_rules,
             cps=cps,
             end_at=end_at,
             informational_category=informational_category,
