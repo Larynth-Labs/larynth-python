@@ -23,7 +23,8 @@ class ScriptCheck:
     Attributes:
         assistant_id (UUID):
         reasons (list[ScriptCheckReason]):
-        status (ScriptCheckStatus): flagged waits for a Larynth review within 1 business day; inbound keeps working
+        status (ScriptCheckStatus): blocked, rejected and failed stop outbound; failed means the check did not finish
+            and reruns when the agent is published again
         version (int):
         checked_at (datetime.datetime | Unset):
         reviewed_at (datetime.datetime | Unset):

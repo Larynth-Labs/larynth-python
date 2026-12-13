@@ -70,8 +70,9 @@ class CallHandling:
             platform suggestion: hang_up until number reputation is cleared, then leave_message
         voicemail_detection (bool | Unset): Detect voicemail and phone menus on outbound calls. Unset is on; a campaign
             or createCall amd_mode overrides it
-        voicemail_message (str | Unset): The purpose part of the voicemail; the business name, AI disclosure, callback
-            number and any required opt-out line are added in a fixed template
+        voicemail_message (str | Unset): The purpose part of the voicemail; it is played after the opening line (or the
+            business identification with the AI disclosure) and before the callback number, and telemarketing adds the opt-
+            out line when that calling rule is on
     """
 
     ambient_level: CallHandlingAmbientLevel | Unset = UNSET
