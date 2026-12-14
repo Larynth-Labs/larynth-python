@@ -41,6 +41,7 @@ if TYPE_CHECKING:
     from ..models.guardrails_spec import GuardrailsSpec
     from ..models.interruption_profile import InterruptionProfile
     from ..models.latency_settings import LatencySettings
+    from ..models.natural_speech import NaturalSpeech
     from ..models.post_call_settings import PostCallSettings
     from ..models.turn_profile import TurnProfile
     from ..models.vocabulary import Vocabulary
@@ -84,6 +85,7 @@ class AssistantVersion:
         llm_model_id (UUID | Unset): Required for cascade
         llm_params (AssistantVersionLlmParams | Unset):
         max_call_seconds (int | Unset):  Default: 1800.
+        natural_speech (NaturalSpeech | Unset):
         post_call (PostCallSettings | Unset):
         published_at (datetime.datetime | Unset):
         s2s_fallback_model_ids (list[str] | Unset): Live models tried in order when the s2s model fails to start or
@@ -132,6 +134,7 @@ class AssistantVersion:
     llm_model_id: UUID | Unset = UNSET
     llm_params: AssistantVersionLlmParams | Unset = UNSET
     max_call_seconds: int | Unset = 1800
+    natural_speech: NaturalSpeech | Unset = UNSET
     post_call: PostCallSettings | Unset = UNSET
     published_at: datetime.datetime | Unset = UNSET
     s2s_fallback_model_ids: list[str] | Unset = UNSET
@@ -233,6 +236,10 @@ class AssistantVersion:
             llm_params = self.llm_params.to_dict()
 
         max_call_seconds = self.max_call_seconds
+
+        natural_speech: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.natural_speech, Unset):
+            natural_speech = self.natural_speech.to_dict()
 
         post_call: dict[str, Any] | Unset = UNSET
         if not isinstance(self.post_call, Unset):
@@ -358,6 +365,8 @@ class AssistantVersion:
             field_dict["llm_params"] = llm_params
         if max_call_seconds is not UNSET:
             field_dict["max_call_seconds"] = max_call_seconds
+        if natural_speech is not UNSET:
+            field_dict["natural_speech"] = natural_speech
         if post_call is not UNSET:
             field_dict["post_call"] = post_call
         if published_at is not UNSET:
@@ -414,6 +423,7 @@ class AssistantVersion:
         from ..models.guardrails_spec import GuardrailsSpec
         from ..models.interruption_profile import InterruptionProfile
         from ..models.latency_settings import LatencySettings
+        from ..models.natural_speech import NaturalSpeech
         from ..models.post_call_settings import PostCallSettings
         from ..models.turn_profile import TurnProfile
         from ..models.vocabulary import Vocabulary
@@ -526,6 +536,13 @@ class AssistantVersion:
             llm_params = AssistantVersionLlmParams.from_dict(_llm_params)
 
         max_call_seconds = d.pop("max_call_seconds", UNSET)
+
+        _natural_speech = d.pop("natural_speech", UNSET)
+        natural_speech: NaturalSpeech | Unset
+        if isinstance(_natural_speech, Unset):
+            natural_speech = UNSET
+        else:
+            natural_speech = NaturalSpeech.from_dict(_natural_speech)
 
         _post_call = d.pop("post_call", UNSET)
         post_call: PostCallSettings | Unset
@@ -669,6 +686,7 @@ class AssistantVersion:
             llm_model_id=llm_model_id,
             llm_params=llm_params,
             max_call_seconds=max_call_seconds,
+            natural_speech=natural_speech,
             post_call=post_call,
             published_at=published_at,
             s2s_fallback_model_ids=s2s_fallback_model_ids,
