@@ -20,7 +20,7 @@ class CampaignVoicemail:
     Attributes:
         mode (CampaignVoicemailMode): hangup plays the required short message for marketing; message needs the opt-out
             line for marketing; agent uses the agent's setting
-        message (str | Unset): Fixed text with variables, played inside the locked compliance template
+        message (str | Unset): Fixed text with variables, played after the opening line and before the callback number
     """
 
     mode: CampaignVoicemailMode

@@ -1,10 +1,9 @@
 from typing import Literal
 
-ListPaymentsKind = Literal["auto_top_up", "bundle", "top_up"]
+ListPaymentsKind = Literal["auto_top_up", "top_up"]
 
 LIST_PAYMENTS_KIND_VALUES: set[ListPaymentsKind] = {
     "auto_top_up",
-    "bundle",
     "top_up",
 }
 

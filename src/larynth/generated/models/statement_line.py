@@ -22,7 +22,7 @@ class StatementLine:
     Attributes:
         amount_micro (int): Signed
         at (datetime.datetime): Time of the line's last transaction
-        balance_after_micro (int): Customer credit (available + held + promo + bundle) after this line
+        balance_after_micro (int): Customer credit (available + held + promo) after this line
         id (UUID):
         kind (StatementLineKind):
         local_date (datetime.date): Day in the workspace time zone

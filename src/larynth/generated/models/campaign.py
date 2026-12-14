@@ -22,6 +22,8 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.audience import Audience
+    from ..models.calling_rules import CallingRules
+    from ..models.calling_rules_patch import CallingRulesPatch
     from ..models.campaign_launch import CampaignLaunch
     from ..models.campaign_progress import CampaignProgress
     from ..models.campaign_safeguard import CampaignSafeguard
@@ -40,6 +42,8 @@ class Campaign:
     Attributes:
         amd_mode (CampaignAmdMode):
         assistant_id (UUID):
+        calling_rules (CallingRulesPatch):
+        calling_rules_effective (CallingRules):
         cps (float):
         created_at (datetime.datetime):
         created_by (str):
@@ -81,6 +85,8 @@ class Campaign:
 
     amd_mode: CampaignAmdMode
     assistant_id: UUID
+    calling_rules: CallingRulesPatch
+    calling_rules_effective: CallingRules
     cps: float
     created_at: datetime.datetime
     created_by: str
@@ -123,6 +129,10 @@ class Campaign:
         amd_mode: str = self.amd_mode
 
         assistant_id = str(self.assistant_id)
+
+        calling_rules = self.calling_rules.to_dict()
+
+        calling_rules_effective = self.calling_rules_effective.to_dict()
 
         cps = self.cps
 
@@ -238,6 +248,8 @@ class Campaign:
             {
                 "amd_mode": amd_mode,
                 "assistant_id": assistant_id,
+                "calling_rules": calling_rules,
+                "calling_rules_effective": calling_rules_effective,
                 "cps": cps,
                 "created_at": created_at,
                 "created_by": created_by,
@@ -305,6 +317,8 @@ class Campaign:
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         from ..models.audience import Audience
+        from ..models.calling_rules import CallingRules
+        from ..models.calling_rules_patch import CallingRulesPatch
         from ..models.campaign_launch import CampaignLaunch
         from ..models.campaign_progress import CampaignProgress
         from ..models.campaign_safeguard import CampaignSafeguard
@@ -317,6 +331,12 @@ class Campaign:
         amd_mode = check_campaign_amd_mode(d.pop("amd_mode"))
 
         assistant_id = UUID(d.pop("assistant_id"))
+
+        calling_rules = CallingRulesPatch.from_dict(d.pop("calling_rules"))
+
+        calling_rules_effective = CallingRules.from_dict(
+            d.pop("calling_rules_effective")
+        )
 
         cps = d.pop("cps")
 
@@ -472,6 +492,8 @@ class Campaign:
         campaign = cls(
             amd_mode=amd_mode,
             assistant_id=assistant_id,
+            calling_rules=calling_rules,
+            calling_rules_effective=calling_rules_effective,
             cps=cps,
             created_at=created_at,
             created_by=created_by,
