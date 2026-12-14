@@ -30,7 +30,6 @@ class Payment:
         price_micro (int): Charged before tax; equals amount_micro for top-ups
         refunded_micro (int):
         status (PaymentStatus):
-        bundle_key (str | Unset):
         card (PaymentCard | Unset):
         credited_at (datetime.datetime | Unset):
         failure_reason_code (str | Unset):
@@ -47,7 +46,6 @@ class Payment:
     price_micro: int
     refunded_micro: int
     status: PaymentStatus
-    bundle_key: str | Unset = UNSET
     card: PaymentCard | Unset = UNSET
     credited_at: datetime.datetime | Unset = UNSET
     failure_reason_code: str | Unset = UNSET
@@ -71,8 +69,6 @@ class Payment:
         refunded_micro = self.refunded_micro
 
         status: str = self.status
-
-        bundle_key = self.bundle_key
 
         card: dict[str, Any] | Unset = UNSET
         if not isinstance(self.card, Unset):
@@ -104,8 +100,6 @@ class Payment:
                 "status": status,
             }
         )
-        if bundle_key is not UNSET:
-            field_dict["bundle_key"] = bundle_key
         if card is not UNSET:
             field_dict["card"] = card
         if credited_at is not UNSET:
@@ -142,8 +136,6 @@ class Payment:
 
         status = check_payment_status(d.pop("status"))
 
-        bundle_key = d.pop("bundle_key", UNSET)
-
         _card = d.pop("card", UNSET)
         card: PaymentCard | Unset
         if isinstance(_card, Unset):
@@ -175,7 +167,6 @@ class Payment:
             price_micro=price_micro,
             refunded_micro=refunded_micro,
             status=status,
-            bundle_key=bundle_key,
             card=card,
             credited_at=credited_at,
             failure_reason_code=failure_reason_code,

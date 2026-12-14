@@ -1,12 +1,11 @@
 from typing import Literal
 
 ListStatementLinesGroup = Literal[
-    "adjustments", "bundles", "calls", "free_credit", "numbers", "top_ups"
+    "adjustments", "calls", "free_credit", "numbers", "top_ups"
 ]
 
 LIST_STATEMENT_LINES_GROUP_VALUES: set[ListStatementLinesGroup] = {
     "adjustments",
-    "bundles",
     "calls",
     "free_credit",
     "numbers",

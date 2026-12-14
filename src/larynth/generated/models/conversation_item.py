@@ -32,6 +32,8 @@ class ConversationItem:
         at_ms (int): Offset from answered_at
         kind (ConversationItemKind):
         barged_in (bool | Unset):
+        confidence (float | Unset): Speech-to-text confidence of a spoken caller line; absent when the provider gave
+            none
         end_ms (int | Unset):
         latency (TurnLatency | Unset):
         marker (ConversationMarker | Unset):
@@ -46,6 +48,7 @@ class ConversationItem:
     at_ms: int
     kind: ConversationItemKind
     barged_in: bool | Unset = UNSET
+    confidence: float | Unset = UNSET
     end_ms: int | Unset = UNSET
     latency: TurnLatency | Unset = UNSET
     marker: ConversationMarker | Unset = UNSET
@@ -62,6 +65,8 @@ class ConversationItem:
         kind: str = self.kind
 
         barged_in = self.barged_in
+
+        confidence = self.confidence
 
         end_ms = self.end_ms
 
@@ -101,6 +106,8 @@ class ConversationItem:
         )
         if barged_in is not UNSET:
             field_dict["barged_in"] = barged_in
+        if confidence is not UNSET:
+            field_dict["confidence"] = confidence
         if end_ms is not UNSET:
             field_dict["end_ms"] = end_ms
         if latency is not UNSET:
@@ -135,6 +142,8 @@ class ConversationItem:
         kind = check_conversation_item_kind(d.pop("kind"))
 
         barged_in = d.pop("barged_in", UNSET)
+
+        confidence = d.pop("confidence", UNSET)
 
         end_ms = d.pop("end_ms", UNSET)
 
@@ -183,6 +192,7 @@ class ConversationItem:
             at_ms=at_ms,
             kind=kind,
             barged_in=barged_in,
+            confidence=confidence,
             end_ms=end_ms,
             latency=latency,
             marker=marker,

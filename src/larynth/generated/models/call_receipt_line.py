@@ -23,7 +23,6 @@ class CallReceiptLine:
         kind (CallReceiptLineKind):
         quantity_ms (int):
         unit_price_micro (int):
-        bundle_funded_micro (int | Unset): Part of amount_micro paid from bundle credit
         display_name (str | Unset): Catalog name of the premium voice or model; only on premium lines
         launch_price (bool | Unset): Deprecated; set only on lines billed under the retired launch price
         list_price_micro (int | Unset): Deprecated; per-minute list price on lines billed under the retired launch price
@@ -34,7 +33,6 @@ class CallReceiptLine:
     kind: CallReceiptLineKind
     quantity_ms: int
     unit_price_micro: int
-    bundle_funded_micro: int | Unset = UNSET
     display_name: str | Unset = UNSET
     launch_price: bool | Unset = UNSET
     list_price_micro: int | Unset = UNSET
@@ -49,8 +47,6 @@ class CallReceiptLine:
         quantity_ms = self.quantity_ms
 
         unit_price_micro = self.unit_price_micro
-
-        bundle_funded_micro = self.bundle_funded_micro
 
         display_name = self.display_name
 
@@ -69,8 +65,6 @@ class CallReceiptLine:
                 "unit_price_micro": unit_price_micro,
             }
         )
-        if bundle_funded_micro is not UNSET:
-            field_dict["bundle_funded_micro"] = bundle_funded_micro
         if display_name is not UNSET:
             field_dict["display_name"] = display_name
         if launch_price is not UNSET:
@@ -93,8 +87,6 @@ class CallReceiptLine:
 
         unit_price_micro = d.pop("unit_price_micro")
 
-        bundle_funded_micro = d.pop("bundle_funded_micro", UNSET)
-
         display_name = d.pop("display_name", UNSET)
 
         launch_price = d.pop("launch_price", UNSET)
@@ -107,7 +99,6 @@ class CallReceiptLine:
             kind=kind,
             quantity_ms=quantity_ms,
             unit_price_micro=unit_price_micro,
-            bundle_funded_micro=bundle_funded_micro,
             display_name=display_name,
             launch_price=launch_price,
             list_price_micro=list_price_micro,

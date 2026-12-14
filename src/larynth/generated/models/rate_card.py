@@ -21,7 +21,7 @@ T = TypeVar("T", bound="RateCard")
 class RateCard:
     """
     Attributes:
-        bundles_note_key (str):
+        bundles_note_key (str): Deprecated, always empty
         free_rules (list[FreeRule]):
         groups (list[RateCardGroup]):
         trial (TrialTerms):
