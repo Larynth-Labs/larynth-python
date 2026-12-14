@@ -17,7 +17,7 @@ class Balance:
     """
     Attributes:
         available_micro (int): Paid credit available
-        bundle_credit_micro (int): Unused bundle credit; pays per-minute call charges only
+        bundle_credit_micro (int): Deprecated, always 0
         burn_micro_per_day_7d (int | None): Settled charges over the last 7 local days divided by 7; null below 3 active
             days
         currency (BalanceCurrency):
@@ -25,11 +25,11 @@ class Balance:
         low_balance_threshold_micro (int):
         low_balance_warning_micro (int | None): Lowest low-balance warning level (10 or 2 USD) emailed since the last
             credited top-up; null when none
-        promo_credit_micro (int): Free credit (signup and promotions), spent before available funds on browser test and
-            inbound calls
-        total_credit_micro (int): available + promo + bundle credit
+        promo_credit_micro (int): Free credit (signup and promotions), spent before available funds on browser test
+            calls only
+        total_credit_micro (int): available + promo credit
         updated_at (datetime.datetime):
-        first_paid_at (datetime.datetime | Unset): First settled, risk-checked top-up or bundle payment
+        first_paid_at (datetime.datetime | Unset): First settled, risk-checked top-up
         runway_days (int | Unset): Days the total credit lasts at the 7-day burn; Owners and Admins only
     """
 

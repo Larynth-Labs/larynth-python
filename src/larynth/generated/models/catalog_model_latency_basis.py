@@ -1,9 +1,10 @@
 from typing import Literal
 
-CatalogModelLatencyBasis = Literal["lab", "live"]
+CatalogModelLatencyBasis = Literal["lab", "listed", "live"]
 
 CATALOG_MODEL_LATENCY_BASIS_VALUES: set[CatalogModelLatencyBasis] = {
     "lab",
+    "listed",
     "live",
 }
 

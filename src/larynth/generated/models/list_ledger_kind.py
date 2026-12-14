@@ -3,8 +3,6 @@ from typing import Literal
 ListLedgerKind = Literal[
     "adjustment",
     "auto_top_up",
-    "bundle_conversion",
-    "bundle_purchase",
     "hold",
     "number_rental",
     "promo",
@@ -17,8 +15,6 @@ ListLedgerKind = Literal[
 LIST_LEDGER_KIND_VALUES: set[ListLedgerKind] = {
     "adjustment",
     "auto_top_up",
-    "bundle_conversion",
-    "bundle_purchase",
     "hold",
     "number_rental",
     "promo",

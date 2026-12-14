@@ -1,10 +1,9 @@
 from typing import Literal
 
-PaymentMethodUsedByItem = Literal["auto_top_up", "bundle"]
+PaymentMethodUsedByItem = Literal["auto_top_up"]
 
 PAYMENT_METHOD_USED_BY_ITEM_VALUES: set[PaymentMethodUsedByItem] = {
     "auto_top_up",
-    "bundle",
 }
 
 
