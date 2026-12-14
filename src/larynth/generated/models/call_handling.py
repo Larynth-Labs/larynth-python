@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, Self, TypeVar
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 
@@ -16,6 +16,14 @@ from ..models.call_handling_claim_guard import (
 from ..models.call_handling_dtmf_end_key import (
     CallHandlingDtmfEndKey,
     check_call_handling_dtmf_end_key,
+)
+from ..models.call_handling_idle_reminder_after_s import (
+    CallHandlingIdleReminderAfterS,
+    check_call_handling_idle_reminder_after_s,
+)
+from ..models.call_handling_interruptions import (
+    CallHandlingInterruptions,
+    check_call_handling_interruptions,
 )
 from ..models.call_handling_max_reply import (
     CallHandlingMaxReply,
@@ -55,11 +63,22 @@ class CallHandling:
         dtmf_wait_ms (int | Unset): An entry also ends this long after the last key. Unset is 3000
         end_on_goodbye (bool | Unset):
         human_route (HumanRoute | Unset):
-        idle_reminder (bool | Unset): Ask once whether the caller is still there before the silence hang-up. Unset is on
+        idle_reminder (bool | Unset): Ask whether the caller is still there before the silence hang-up. Unset is on
+        idle_reminder_after_s (CallHandlingIdleReminderAfterS | Unset): Seconds of caller silence before each check-in.
+            Unset is half of silence_end_s. idle_reminder_after_s times idle_reminder_count must be less than silence_end_s
+        idle_reminder_count (int | Unset): How many times the agent checks in while the caller stays silent. Unset is 1
+        idle_reminder_text (str | Unset): What the agent says to check in, 1 to 200 characters after trimming, in the
+            main language. Unset uses the built-in line; extra languages always use their built-in lines
+        interruptions (CallHandlingInterruptions | Unset): How easily the caller can interrupt the agent while it talks;
+            off lets the agent finish and answers the caller after. Ignored when turn_preset is custom. Unset is normal
         ivr_goal (str | Unset): What the agent tries to reach in a phone menu, for example billing
         ivr_navigation (bool | Unset): Navigate phone menus on outbound calls, with at most 2 minutes in menus and 3
             minutes on hold; the call ends as no_resolution with label phone_menu when the menu cannot be passed. Unset is
             off
+        listener_words (list[str] | Unset): Words the agent keeps talking through, such as uh-huh or yeah; each 1 to 40
+            characters after trimming, matched without case and de-duplicated. Unset uses default_listener_words from
+            listTurnPresets for the agent language; an empty list turns the list off. Overrides
+            interruption_profile.ignore_words unless turn_preset is custom
         max_reply (CallHandlingMaxReply | Unset):
         message_read_back (bool | Unset): When the agent takes a message, it reads the name, callback number and message
             back before closing and fixes anything the caller corrects. Unset is off
@@ -70,8 +89,9 @@ class CallHandling:
             platform suggestion: hang_up until number reputation is cleared, then leave_message
         voicemail_detection (bool | Unset): Detect voicemail and phone menus on outbound calls. Unset is on; a campaign
             or createCall amd_mode overrides it
-        voicemail_message (str | Unset): The purpose part of the voicemail; the business name, AI disclosure, callback
-            number and any required opt-out line are added in a fixed template
+        voicemail_message (str | Unset): The purpose part of the voicemail; it is played after the opening line (or the
+            business identification with the AI disclosure) and before the callback number, and telemarketing adds the opt-
+            out line when that calling rule is on
     """
 
     ambient_level: CallHandlingAmbientLevel | Unset = UNSET
@@ -84,8 +104,13 @@ class CallHandling:
     end_on_goodbye: bool | Unset = UNSET
     human_route: HumanRoute | Unset = UNSET
     idle_reminder: bool | Unset = UNSET
+    idle_reminder_after_s: CallHandlingIdleReminderAfterS | Unset = UNSET
+    idle_reminder_count: int | Unset = UNSET
+    idle_reminder_text: str | Unset = UNSET
+    interruptions: CallHandlingInterruptions | Unset = UNSET
     ivr_goal: str | Unset = UNSET
     ivr_navigation: bool | Unset = UNSET
+    listener_words: list[str] | Unset = UNSET
     max_reply: CallHandlingMaxReply | Unset = UNSET
     message_read_back: bool | Unset = UNSET
     recording: bool | Unset = UNSET
@@ -123,9 +148,25 @@ class CallHandling:
 
         idle_reminder = self.idle_reminder
 
+        idle_reminder_after_s: int | Unset = UNSET
+        if not isinstance(self.idle_reminder_after_s, Unset):
+            idle_reminder_after_s = self.idle_reminder_after_s
+
+        idle_reminder_count = self.idle_reminder_count
+
+        idle_reminder_text = self.idle_reminder_text
+
+        interruptions: str | Unset = UNSET
+        if not isinstance(self.interruptions, Unset):
+            interruptions = self.interruptions
+
         ivr_goal = self.ivr_goal
 
         ivr_navigation = self.ivr_navigation
+
+        listener_words: list[str] | Unset = UNSET
+        if not isinstance(self.listener_words, Unset):
+            listener_words = self.listener_words
 
         max_reply: str | Unset = UNSET
         if not isinstance(self.max_reply, Unset):
@@ -170,10 +211,20 @@ class CallHandling:
             field_dict["human_route"] = human_route
         if idle_reminder is not UNSET:
             field_dict["idle_reminder"] = idle_reminder
+        if idle_reminder_after_s is not UNSET:
+            field_dict["idle_reminder_after_s"] = idle_reminder_after_s
+        if idle_reminder_count is not UNSET:
+            field_dict["idle_reminder_count"] = idle_reminder_count
+        if idle_reminder_text is not UNSET:
+            field_dict["idle_reminder_text"] = idle_reminder_text
+        if interruptions is not UNSET:
+            field_dict["interruptions"] = interruptions
         if ivr_goal is not UNSET:
             field_dict["ivr_goal"] = ivr_goal
         if ivr_navigation is not UNSET:
             field_dict["ivr_navigation"] = ivr_navigation
+        if listener_words is not UNSET:
+            field_dict["listener_words"] = listener_words
         if max_reply is not UNSET:
             field_dict["max_reply"] = max_reply
         if message_read_back is not UNSET:
@@ -236,9 +287,31 @@ class CallHandling:
 
         idle_reminder = d.pop("idle_reminder", UNSET)
 
+        _idle_reminder_after_s = d.pop("idle_reminder_after_s", UNSET)
+        idle_reminder_after_s: CallHandlingIdleReminderAfterS | Unset
+        if isinstance(_idle_reminder_after_s, Unset):
+            idle_reminder_after_s = UNSET
+        else:
+            idle_reminder_after_s = check_call_handling_idle_reminder_after_s(
+                _idle_reminder_after_s
+            )
+
+        idle_reminder_count = d.pop("idle_reminder_count", UNSET)
+
+        idle_reminder_text = d.pop("idle_reminder_text", UNSET)
+
+        _interruptions = d.pop("interruptions", UNSET)
+        interruptions: CallHandlingInterruptions | Unset
+        if isinstance(_interruptions, Unset):
+            interruptions = UNSET
+        else:
+            interruptions = check_call_handling_interruptions(_interruptions)
+
         ivr_goal = d.pop("ivr_goal", UNSET)
 
         ivr_navigation = d.pop("ivr_navigation", UNSET)
+
+        listener_words = cast(list[str], d.pop("listener_words", UNSET))
 
         _max_reply = d.pop("max_reply", UNSET)
         max_reply: CallHandlingMaxReply | Unset
@@ -280,8 +353,13 @@ class CallHandling:
             end_on_goodbye=end_on_goodbye,
             human_route=human_route,
             idle_reminder=idle_reminder,
+            idle_reminder_after_s=idle_reminder_after_s,
+            idle_reminder_count=idle_reminder_count,
+            idle_reminder_text=idle_reminder_text,
+            interruptions=interruptions,
             ivr_goal=ivr_goal,
             ivr_navigation=ivr_navigation,
+            listener_words=listener_words,
             max_reply=max_reply,
             message_read_back=message_read_back,
             recording=recording,

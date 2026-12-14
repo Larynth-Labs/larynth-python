@@ -111,6 +111,7 @@ from .blocked_caller import BlockedCaller
 from .booking import Booking
 from .booking_assistant import BookingAssistant
 from .booking_caller import BookingCaller
+from .booking_counts import BookingCounts
 from .booking_defaults import BookingDefaults
 from .booking_defaults_approval import BookingDefaultsApproval
 from .booking_defaults_invite_caller import BookingDefaultsInviteCaller
@@ -157,6 +158,8 @@ from .call_handling import CallHandling
 from .call_handling_ambient_level import CallHandlingAmbientLevel
 from .call_handling_claim_guard import CallHandlingClaimGuard
 from .call_handling_dtmf_end_key import CallHandlingDtmfEndKey
+from .call_handling_idle_reminder_after_s import CallHandlingIdleReminderAfterS
+from .call_handling_interruptions import CallHandlingInterruptions
 from .call_handling_max_reply import CallHandlingMaxReply
 from .call_handling_silence_end_s import CallHandlingSilenceEndS
 from .call_handling_voicemail_action import CallHandlingVoicemailAction
@@ -197,14 +200,19 @@ from .call_text_status import CallTextStatus
 from .call_transfer import CallTransfer
 from .call_transfer_mode import CallTransferMode
 from .call_turn import CallTurn
+from .call_turn_barge_outcome import CallTurnBargeOutcome
+from .call_turn_filler import CallTurnFiller
 from .call_turn_spec_tts import CallTurnSpecTts
 from .call_turn_speculation import CallTurnSpeculation
 from .call_unbacked_claim import CallUnbackedClaim
 from .call_unbacked_claim_claimed import CallUnbackedClaimClaimed
 from .call_unbacked_claim_reason import CallUnbackedClaimReason
 from .caller_block_ref import CallerBlockRef
+from .caller_lookup import CallerLookup
 from .calling_rule import CallingRule
 from .calling_rule_sunday import CallingRuleSunday
+from .calling_rules import CallingRules
+from .calling_rules_patch import CallingRulesPatch
 from .calls_not_billed import CallsNotBilled
 from .calls_summary import CallsSummary
 from .calls_summary_by_outcome import CallsSummaryByOutcome
@@ -410,6 +418,8 @@ from .flow_variable import FlowVariable
 from .forward_source import ForwardSource
 from .free_rule import FreeRule
 from .free_rule_params import FreeRuleParams
+from .frequency_cap_rule import FrequencyCapRule
+from .frequency_cap_rule_patch import FrequencyCapRulePatch
 from .generate_practice_tests_input_body import GeneratePracticeTestsInputBody
 from .get_analytics_agents_direction import GetAnalyticsAgentsDirection
 from .get_analytics_latency_direction import GetAnalyticsLatencyDirection
@@ -468,6 +478,8 @@ from .inbox_params_tool_kind import InboxParamsToolKind
 from .inbox_snippet import InboxSnippet
 from .inbox_snippet_speaker import InboxSnippetSpeaker
 from .inbox_user import InboxUser
+from .informational_calling_rules import InformationalCallingRules
+from .informational_calling_rules_patch import InformationalCallingRulesPatch
 from .instructions_diff import InstructionsDiff
 from .integration_provider import IntegrationProvider
 from .integration_provider_auth import IntegrationProviderAuth
@@ -580,6 +592,7 @@ from .list_revocations_channel import ListRevocationsChannel
 from .list_statement_lines_group import ListStatementLinesGroup
 from .list_tag_count import ListTagCount
 from .list_turn_preset import ListTurnPreset
+from .list_turn_preset_default_listener_words import ListTurnPresetDefaultListenerWords
 from .list_webhook_deliveries_status import ListWebhookDeliveriesStatus
 from .list_webhook_messages_status import ListWebhookMessagesStatus
 from .live_call import LiveCall
@@ -595,6 +608,7 @@ from .live_call_supervisor_phase import LiveCallSupervisorPhase
 from .live_calls import LiveCalls
 from .live_model import LiveModel
 from .live_model_currency import LiveModelCurrency
+from .live_model_latency_basis import LiveModelLatencyBasis
 from .mcp_auth import McpAuth
 from .mcp_auth_kind import McpAuthKind
 from .mcp_server import McpServer
@@ -612,6 +626,8 @@ from .me_session import MeSession
 from .monthly_spend_limit import MonthlySpendLimit
 from .monthly_statement import MonthlyStatement
 from .monthly_statement_list import MonthlyStatementList
+from .natural_speech import NaturalSpeech
+from .natural_speech_level import NaturalSpeechLevel
 from .number import Number
 from .number_branded import NumberBranded
 from .number_branded_status import NumberBrandedStatus
@@ -740,6 +756,7 @@ from .provider_fallback import ProviderFallback
 from .provider_fallback_kind import ProviderFallbackKind
 from .publish_assistant_version_request import PublishAssistantVersionRequest
 from .publish_result import PublishResult
+from .put_caller_lookup_request import PutCallerLookupRequest
 from .rate import Rate
 from .rate_card import RateCard
 from .rate_card_group import RateCardGroup
@@ -777,6 +794,8 @@ from .simulations_summary import SimulationsSummary
 from .skipped_count import SkippedCount
 from .skipped_count_reason_code import SkippedCountReasonCode
 from .spam_allow import SpamAllow
+from .speech_cues import SpeechCues
+from .speech_cues_syntax import SpeechCuesSyntax
 from .spend_limits import SpendLimits
 from .start_campaign_request import StartCampaignRequest
 from .state_audience import StateAudience
@@ -785,6 +804,8 @@ from .statement_line_kind import StatementLineKind
 from .statement_line_page import StatementLinePage
 from .statement_line_params import StatementLineParams
 from .tag_count import TagCount
+from .telemarketing_calling_rules import TelemarketingCallingRules
+from .telemarketing_calling_rules_patch import TelemarketingCallingRulesPatch
 from .test_webhook_request import TestWebhookRequest
 from .test_webhook_request_event_type import TestWebhookRequestEventType
 from .timeline_call import TimelineCall
@@ -1005,6 +1026,7 @@ __all__ = (
     "Booking",
     "BookingAssistant",
     "BookingCaller",
+    "BookingCounts",
     "BookingDefaults",
     "BookingDefaultsApproval",
     "BookingDefaultsInviteCaller",
@@ -1051,6 +1073,8 @@ __all__ = (
     "CallHandlingAmbientLevel",
     "CallHandlingClaimGuard",
     "CallHandlingDtmfEndKey",
+    "CallHandlingIdleReminderAfterS",
+    "CallHandlingInterruptions",
     "CallHandlingMaxReply",
     "CallHandlingSilenceEndS",
     "CallHandlingVoicemailAction",
@@ -1091,14 +1115,19 @@ __all__ = (
     "CallTransfer",
     "CallTransferMode",
     "CallTurn",
+    "CallTurnBargeOutcome",
+    "CallTurnFiller",
     "CallTurnSpecTts",
     "CallTurnSpeculation",
     "CallUnbackedClaim",
     "CallUnbackedClaimClaimed",
     "CallUnbackedClaimReason",
     "CallerBlockRef",
+    "CallerLookup",
     "CallingRule",
     "CallingRuleSunday",
+    "CallingRules",
+    "CallingRulesPatch",
     "CallsNotBilled",
     "CallsSummary",
     "CallsSummaryByOutcome",
@@ -1300,6 +1329,8 @@ __all__ = (
     "ForwardSource",
     "FreeRule",
     "FreeRuleParams",
+    "FrequencyCapRule",
+    "FrequencyCapRulePatch",
     "GeneratePracticeTestsInputBody",
     "GetAnalyticsAgentsDirection",
     "GetAnalyticsLatencyDirection",
@@ -1358,6 +1389,8 @@ __all__ = (
     "InboxSnippet",
     "InboxSnippetSpeaker",
     "InboxUser",
+    "InformationalCallingRules",
+    "InformationalCallingRulesPatch",
     "InstructionsDiff",
     "IntegrationProvider",
     "IntegrationProviderAuth",
@@ -1470,6 +1503,7 @@ __all__ = (
     "ListStatementLinesGroup",
     "ListTagCount",
     "ListTurnPreset",
+    "ListTurnPresetDefaultListenerWords",
     "ListWebhookDeliveriesStatus",
     "ListWebhookMessagesStatus",
     "LiveCall",
@@ -1485,6 +1519,7 @@ __all__ = (
     "LiveCalls",
     "LiveModel",
     "LiveModelCurrency",
+    "LiveModelLatencyBasis",
     "McpAuth",
     "McpAuthKind",
     "McpServer",
@@ -1502,6 +1537,8 @@ __all__ = (
     "MonthlySpendLimit",
     "MonthlyStatement",
     "MonthlyStatementList",
+    "NaturalSpeech",
+    "NaturalSpeechLevel",
     "Number",
     "NumberBranded",
     "NumberBrandedStatus",
@@ -1628,6 +1665,7 @@ __all__ = (
     "ProviderFallbackKind",
     "PublishAssistantVersionRequest",
     "PublishResult",
+    "PutCallerLookupRequest",
     "Rate",
     "RateCard",
     "RateCardGroup",
@@ -1665,6 +1703,8 @@ __all__ = (
     "SkippedCount",
     "SkippedCountReasonCode",
     "SpamAllow",
+    "SpeechCues",
+    "SpeechCuesSyntax",
     "SpendLimits",
     "StartCampaignRequest",
     "StateAudience",
@@ -1673,6 +1713,8 @@ __all__ = (
     "StatementLinePage",
     "StatementLineParams",
     "TagCount",
+    "TelemarketingCallingRules",
+    "TelemarketingCallingRulesPatch",
     "TestWebhookRequest",
     "TestWebhookRequestEventType",
     "TimelineCall",

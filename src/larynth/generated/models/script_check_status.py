@@ -1,12 +1,13 @@
 from typing import Literal
 
 ScriptCheckStatus = Literal[
-    "approved", "blocked", "flagged", "passed", "pending", "rejected"
+    "approved", "blocked", "failed", "flagged", "passed", "pending", "rejected"
 ]
 
 SCRIPT_CHECK_STATUS_VALUES: set[ScriptCheckStatus] = {
     "approved",
     "blocked",
+    "failed",
     "flagged",
     "passed",
     "pending",
