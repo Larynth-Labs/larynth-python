@@ -1,10 +1,9 @@
 from typing import Literal
 
-ProblemUsedByItem = Literal["auto_top_up", "bundle"]
+ProblemUsedByItem = Literal["auto_top_up"]
 
 PROBLEM_USED_BY_ITEM_VALUES: set[ProblemUsedByItem] = {
     "auto_top_up",
-    "bundle",
 }
 
 

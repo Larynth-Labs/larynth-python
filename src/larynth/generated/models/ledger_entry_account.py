@@ -1,12 +1,9 @@
 from typing import Literal
 
-LedgerEntryAccount = Literal[
-    "available", "bundle_credit", "held", "pending_review", "promo_credit"
-]
+LedgerEntryAccount = Literal["available", "held", "pending_review", "promo_credit"]
 
 LEDGER_ENTRY_ACCOUNT_VALUES: set[LedgerEntryAccount] = {
     "available",
-    "bundle_credit",
     "held",
     "pending_review",
     "promo_credit",

@@ -46,6 +46,11 @@ def _get_kwargs(
     contact_id: UUID | Unset = UNSET,
     caller_e164: str | Unset = UNSET,
     q: str | Unset = UNSET,
+    transcript: str | Unset = UNSET,
+    min_duration_s: str | Unset = UNSET,
+    max_duration_s: str | Unset = UNSET,
+    min_cost: str | Unset = UNSET,
+    max_cost: str | Unset = UNSET,
     flagged: bool | Unset = UNSET,
     tag: str | Unset = UNSET,
     sentiment: GetCallsSummarySentiment | Unset = UNSET,
@@ -125,6 +130,16 @@ def _get_kwargs(
     params["caller_e164"] = caller_e164
 
     params["q"] = q
+
+    params["transcript"] = transcript
+
+    params["min_duration_s"] = min_duration_s
+
+    params["max_duration_s"] = max_duration_s
+
+    params["min_cost"] = min_cost
+
+    params["max_cost"] = max_cost
 
     params["flagged"] = flagged
 
@@ -221,6 +236,11 @@ def sync_detailed(
     contact_id: UUID | Unset = UNSET,
     caller_e164: str | Unset = UNSET,
     q: str | Unset = UNSET,
+    transcript: str | Unset = UNSET,
+    min_duration_s: str | Unset = UNSET,
+    max_duration_s: str | Unset = UNSET,
+    min_cost: str | Unset = UNSET,
+    max_cost: str | Unset = UNSET,
     flagged: bool | Unset = UNSET,
     tag: str | Unset = UNSET,
     sentiment: GetCallsSummarySentiment | Unset = UNSET,
@@ -243,6 +263,13 @@ def sync_detailed(
         contact_id (UUID | Unset):
         caller_e164 (str | Unset): Calls from or to this number
         q (str | Unset): Caller name, number digits (3 or more), call id prefix and summary words
+        transcript (str | Unset): Words said on the call, from the stored transcript; 3 or more
+            characters
+        min_duration_s (str | Unset): Talk time in seconds, at least; unanswered calls are left
+            out
+        max_duration_s (str | Unset): Talk time in seconds, at most; unanswered calls are left out
+        min_cost (str | Unset): Settled price in micro-USD, at least
+        max_cost (str | Unset): Settled price in micro-USD, at most
         flagged (bool | Unset): Only flagged calls
         tag (str | Unset):
         sentiment (GetCallsSummarySentiment | Unset):
@@ -272,6 +299,11 @@ def sync_detailed(
         contact_id=contact_id,
         caller_e164=caller_e164,
         q=q,
+        transcript=transcript,
+        min_duration_s=min_duration_s,
+        max_duration_s=max_duration_s,
+        min_cost=min_cost,
+        max_cost=max_cost,
         flagged=flagged,
         tag=tag,
         sentiment=sentiment,
@@ -302,6 +334,11 @@ def sync(
     contact_id: UUID | Unset = UNSET,
     caller_e164: str | Unset = UNSET,
     q: str | Unset = UNSET,
+    transcript: str | Unset = UNSET,
+    min_duration_s: str | Unset = UNSET,
+    max_duration_s: str | Unset = UNSET,
+    min_cost: str | Unset = UNSET,
+    max_cost: str | Unset = UNSET,
     flagged: bool | Unset = UNSET,
     tag: str | Unset = UNSET,
     sentiment: GetCallsSummarySentiment | Unset = UNSET,
@@ -324,6 +361,13 @@ def sync(
         contact_id (UUID | Unset):
         caller_e164 (str | Unset): Calls from or to this number
         q (str | Unset): Caller name, number digits (3 or more), call id prefix and summary words
+        transcript (str | Unset): Words said on the call, from the stored transcript; 3 or more
+            characters
+        min_duration_s (str | Unset): Talk time in seconds, at least; unanswered calls are left
+            out
+        max_duration_s (str | Unset): Talk time in seconds, at most; unanswered calls are left out
+        min_cost (str | Unset): Settled price in micro-USD, at least
+        max_cost (str | Unset): Settled price in micro-USD, at most
         flagged (bool | Unset): Only flagged calls
         tag (str | Unset):
         sentiment (GetCallsSummarySentiment | Unset):
@@ -354,6 +398,11 @@ def sync(
         contact_id=contact_id,
         caller_e164=caller_e164,
         q=q,
+        transcript=transcript,
+        min_duration_s=min_duration_s,
+        max_duration_s=max_duration_s,
+        min_cost=min_cost,
+        max_cost=max_cost,
         flagged=flagged,
         tag=tag,
         sentiment=sentiment,
@@ -378,6 +427,11 @@ async def asyncio_detailed(
     contact_id: UUID | Unset = UNSET,
     caller_e164: str | Unset = UNSET,
     q: str | Unset = UNSET,
+    transcript: str | Unset = UNSET,
+    min_duration_s: str | Unset = UNSET,
+    max_duration_s: str | Unset = UNSET,
+    min_cost: str | Unset = UNSET,
+    max_cost: str | Unset = UNSET,
     flagged: bool | Unset = UNSET,
     tag: str | Unset = UNSET,
     sentiment: GetCallsSummarySentiment | Unset = UNSET,
@@ -400,6 +454,13 @@ async def asyncio_detailed(
         contact_id (UUID | Unset):
         caller_e164 (str | Unset): Calls from or to this number
         q (str | Unset): Caller name, number digits (3 or more), call id prefix and summary words
+        transcript (str | Unset): Words said on the call, from the stored transcript; 3 or more
+            characters
+        min_duration_s (str | Unset): Talk time in seconds, at least; unanswered calls are left
+            out
+        max_duration_s (str | Unset): Talk time in seconds, at most; unanswered calls are left out
+        min_cost (str | Unset): Settled price in micro-USD, at least
+        max_cost (str | Unset): Settled price in micro-USD, at most
         flagged (bool | Unset): Only flagged calls
         tag (str | Unset):
         sentiment (GetCallsSummarySentiment | Unset):
@@ -429,6 +490,11 @@ async def asyncio_detailed(
         contact_id=contact_id,
         caller_e164=caller_e164,
         q=q,
+        transcript=transcript,
+        min_duration_s=min_duration_s,
+        max_duration_s=max_duration_s,
+        min_cost=min_cost,
+        max_cost=max_cost,
         flagged=flagged,
         tag=tag,
         sentiment=sentiment,
@@ -457,6 +523,11 @@ async def asyncio(
     contact_id: UUID | Unset = UNSET,
     caller_e164: str | Unset = UNSET,
     q: str | Unset = UNSET,
+    transcript: str | Unset = UNSET,
+    min_duration_s: str | Unset = UNSET,
+    max_duration_s: str | Unset = UNSET,
+    min_cost: str | Unset = UNSET,
+    max_cost: str | Unset = UNSET,
     flagged: bool | Unset = UNSET,
     tag: str | Unset = UNSET,
     sentiment: GetCallsSummarySentiment | Unset = UNSET,
@@ -479,6 +550,13 @@ async def asyncio(
         contact_id (UUID | Unset):
         caller_e164 (str | Unset): Calls from or to this number
         q (str | Unset): Caller name, number digits (3 or more), call id prefix and summary words
+        transcript (str | Unset): Words said on the call, from the stored transcript; 3 or more
+            characters
+        min_duration_s (str | Unset): Talk time in seconds, at least; unanswered calls are left
+            out
+        max_duration_s (str | Unset): Talk time in seconds, at most; unanswered calls are left out
+        min_cost (str | Unset): Settled price in micro-USD, at least
+        max_cost (str | Unset): Settled price in micro-USD, at most
         flagged (bool | Unset): Only flagged calls
         tag (str | Unset):
         sentiment (GetCallsSummarySentiment | Unset):
@@ -510,6 +588,11 @@ async def asyncio(
             contact_id=contact_id,
             caller_e164=caller_e164,
             q=q,
+            transcript=transcript,
+            min_duration_s=min_duration_s,
+            max_duration_s=max_duration_s,
+            min_cost=min_cost,
+            max_cost=max_cost,
             flagged=flagged,
             tag=tag,
             sentiment=sentiment,

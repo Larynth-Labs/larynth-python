@@ -12,6 +12,7 @@ RateKind = Literal[
     "premium_voice",
     "rnd_check",
     "simulation_attempt",
+    "toll_free_minute",
     "transfer_minute",
     "widget_minute",
 ]
@@ -28,6 +29,7 @@ RATE_KIND_VALUES: set[RateKind] = {
     "premium_voice",
     "rnd_check",
     "simulation_attempt",
+    "toll_free_minute",
     "transfer_minute",
     "widget_minute",
 }

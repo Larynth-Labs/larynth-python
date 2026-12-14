@@ -16,7 +16,6 @@ class StatementLineParams:
     """
     Attributes:
         attempts (int | Unset):
-        bundle_key (str | Unset):
         calls (int | Unset):
         e164 (str | Unset):
         numbers (int | Unset):
@@ -25,7 +24,6 @@ class StatementLineParams:
     """
 
     attempts: int | Unset = UNSET
-    bundle_key: str | Unset = UNSET
     calls: int | Unset = UNSET
     e164: str | Unset = UNSET
     numbers: int | Unset = UNSET
@@ -34,8 +32,6 @@ class StatementLineParams:
 
     def to_dict(self) -> dict[str, Any]:
         attempts = self.attempts
-
-        bundle_key = self.bundle_key
 
         calls = self.calls
 
@@ -54,8 +50,6 @@ class StatementLineParams:
         field_dict.update({})
         if attempts is not UNSET:
             field_dict["attempts"] = attempts
-        if bundle_key is not UNSET:
-            field_dict["bundle_key"] = bundle_key
         if calls is not UNSET:
             field_dict["calls"] = calls
         if e164 is not UNSET:
@@ -74,8 +68,6 @@ class StatementLineParams:
         d = dict(src_dict)
         attempts = d.pop("attempts", UNSET)
 
-        bundle_key = d.pop("bundle_key", UNSET)
-
         calls = d.pop("calls", UNSET)
 
         e164 = d.pop("e164", UNSET)
@@ -93,7 +85,6 @@ class StatementLineParams:
 
         statement_line_params = cls(
             attempts=attempts,
-            bundle_key=bundle_key,
             calls=calls,
             e164=e164,
             numbers=numbers,
